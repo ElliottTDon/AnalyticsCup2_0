@@ -1,0 +1,681 @@
+const F = window.FAMILY;
+const people = F.people;
+const state = {
+  tab: "tree",
+  layout: "fan",
+  generations: 10,
+  zoom: 1,
+  selected: null,
+  artifactMode: "gallery",
+  viewerIndex: 0,
+  placeId: null,
+  panX: 0,
+  panY: 0
+};
+
+const $ = (id) => document.getElementById(id);
+const sourceList = Object.values(F.sources);
+
+function person(id) { return people[id]; }
+function dates(p) {
+  if (!p) return "";
+  if (p.birth && p.death) return `${p.birth} – ${p.death}`;
+  if (p.birth) return p.living ? `b. ${p.birth}` : p.birth;
+  return p.living ? "Living" : "";
+}
+function surnameColor(s) {
+  const map = {
+    Tong: "var(--tong)",
+    Smith: "var(--smith)",
+    Calvert: "var(--calvert)",
+    Cook: "var(--cook)",
+    Friel: "var(--friel)",
+    Lickiss: "var(--lickiss)",
+    Baker: "var(--baker)",
+    Ancock: "var(--ancock)",
+    Suddaby: "var(--suddaby)",
+    Kerk: "var(--kerk)",
+    Hobson: "var(--hobson)",
+    Hopson: "var(--hobson)",
+    Homshaw: "var(--homshaw)",
+    Jackson: "var(--jackson)",
+    Parker: "var(--parker)",
+    Ward: "var(--ward)",
+    Greenley: "var(--greenley)",
+    Poulsom: "var(--poulsom)",
+    Luckup: "var(--luckup)",
+    Lundie: "var(--lundie)",
+    Pickard: "var(--pickard)",
+    Hall: "var(--hall)",
+    Gardam: "var(--gardam)",
+    Kitching: "var(--kitching)",
+    Craven: "var(--craven)"
+  };
+  return map[s] || "var(--unknown)";
+}
+function sourceLink(a) {
+  if (!a) return "";
+  return a.url ? `<a class="ref-link" href="${a.url}" target="_blank" rel="noopener">${a.url.replace(/^https?:\/\//, "")}</a>` : "";
+}
+
+function ancestorSlots(rootId, gens) {
+  const slots = [{ id: rootId, gen: 0, index: 0 }];
+  for (let g = 1; g < gens; g++) {
+    const count = 2 ** g;
+    for (let i = 0; i < count; i++) {
+      const parentSlot = slots.find((s) => s.gen === g - 1 && s.index === Math.floor(i / 2));
+      const parent = parentSlot && parentSlot.id ? person(parentSlot.id) : null;
+      const id = parent ? (i % 2 === 0 ? parent.father : parent.mother) : null;
+      slots.push({ id: id || null, gen: g, index: i, unknownLabel: i % 2 === 0 ? "Unknown father" : "Unknown mother" });
+    }
+  }
+  return slots;
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  ["tree", "artifacts", "timeline", "places", "summary"].forEach((name) => {
+    $("view-" + name).classList.toggle("hidden", name !== tab);
+  });
+  $("treeControls").classList.toggle("hidden", tab !== "tree");
+  closeDrawer();
+  closePlace();
+  hideHover();
+  render();
+}
+
+function render() {
+  if (state.tab === "tree") renderTree();
+  if (state.tab === "artifacts") renderArtifacts();
+  if (state.tab === "timeline") renderTimeline();
+  if (state.tab === "places") renderPlaces();
+  if (state.tab === "summary") renderSummary();
+}
+
+function renderTree() {
+  const view = $("view-tree");
+  view.innerHTML = state.layout === "fan" ? fanMarkup() : pedigreeMarkup();
+  $("zoomLabel").textContent = Math.round(state.zoom * 100) + "%";
+  bindTree();
+}
+
+function fanMetrics(gens) {
+  const rings = Math.max(1, gens - 1);
+  const inner = gens >= 9 ? 88 : gens >= 7 ? 80 : gens >= 5 ? 80 : 108;
+  const maxR = gens >= 9 ? 720 : gens >= 7 ? 560 : gens >= 5 ? 470 : 420;
+  const ring = (maxR - inner) / rings;
+  const pad = 72;
+  const cx = maxR + pad;
+  const cy = maxR + 48;
+  const vbW = cx * 2;
+  const vbH = cy + 130;
+  return { rings, inner, ring, maxR, cx, cy, vbW, vbH };
+}
+
+function slotKey(g, i) { return g + ":" + i; }
+
+function fanMarkup() {
+  const gens = Math.min(Math.max(state.generations, 2), 10);
+  const slots = ancestorSlots(F.homeId, gens);
+  const m = fanMetrics(gens);
+  const byGI = new Map(slots.map((s) => [slotKey(s.gen, s.index), s]));
+  const drawn = new Set();
+  let paths = "";
+  let labels = "";
+
+  function isDeepEmpty(slot) {
+    if (slot.gen < 5 || slot.id) return false;
+    const parent = byGI.get(slotKey(slot.gen - 1, Math.floor(slot.index / 2)));
+    return !parent || !parent.id;
+  }
+
+  function wedgePath(gen, index, span) {
+    const n = 2 ** gen;
+    const start = Math.PI - (index / n) * Math.PI;
+    const end = Math.PI - ((index + span) / n) * Math.PI;
+    const r0 = m.inner + (gen - 1) * m.ring;
+    const r1 = r0 + m.ring - 3;
+    return { start, end, r0, r1, d: arc(m.cx, m.cy, r0, r1, start, end) };
+  }
+
+  slots.filter((s) => s.gen > 0).forEach((slot) => {
+    if (drawn.has(slotKey(slot.gen, slot.index))) return;
+    if (isDeepEmpty(slot)) {
+      let span = 1;
+      while (true) {
+        const next = byGI.get(slotKey(slot.gen, slot.index + span));
+        if (!next || !isDeepEmpty(next) || drawn.has(slotKey(slot.gen, slot.index + span))) break;
+        span += 1;
+      }
+      for (let k = 0; k < span; k++) drawn.add(slotKey(slot.gen, slot.index + k));
+      const w = wedgePath(slot.gen, slot.index, span);
+      paths += `<path class="wedge-bg" d="${w.d}" fill="#e4ddd0" opacity="0.42"></path>`;
+      return;
+    }
+    drawn.add(slotKey(slot.gen, slot.index));
+    const w = wedgePath(slot.gen, slot.index, 1);
+    const p = slot.id ? person(slot.id) : null;
+    const fill = p ? surnameColor(p.surname) : "#e4ddd0";
+    const label = p ? p.name : slot.unknownLabel;
+    paths += `<path class="wedge${p ? "" : " wedge-unknown"}" role="button" tabindex="0" data-id="${slot.id || ""}" data-label="${label}" d="${w.d}" fill="${fill}" opacity="${p ? 0.92 : 0.58}"></path>`;
+    if (p) labels += surnameLabel(p, slot, w, m);
+  });
+
+  const home = person(F.homeId);
+  const chipTop = (((m.cy - m.inner * 0.35) / m.vbH) * 100).toFixed(2);
+  const displayW = Math.round(m.vbW * state.zoom);
+  const displayH = Math.round(m.vbH * state.zoom);
+  return `
+    <div class="fan-wrap" id="fanWrap">
+      <div class="fan-inner" style="width:${displayW}px;height:${displayH}px;">
+        <svg class="fan-svg" viewBox="0 0 ${m.vbW.toFixed(0)} ${m.vbH.toFixed(0)}" width="${displayW}" height="${displayH}" preserveAspectRatio="xMidYMax meet">${paths}${labels}</svg>
+        <button class="person-chip" data-id="${home.id}" type="button" style="top:${chipTop}%;">
+          <div class="avatar">${home.initials}</div>
+          <strong>${home.name}</strong>
+          <span>${home.relation}</span>
+        </button>
+      </div>
+    </div>`;
+}
+
+function surnameLabel(p, slot, w, m) {
+  const span = w.start - w.end;
+  const mid = (w.start + w.end) / 2;
+  const rr = (w.r0 + w.r1) / 2;
+  const name = p.surname || p.short;
+  if (!name) return "";
+  const px = m.cx + Math.cos(mid) * rr;
+  const py = m.cy - Math.sin(mid) * rr;
+  if (slot.gen <= 2) {
+    return `<text class="wedge-label" x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${slot.gen === 1 ? 20 : 15}">${name}</text>`;
+  }
+  if (slot.gen <= 6 && span > 0.07) {
+    const id = `tp-${slot.gen}-${slot.index}`;
+    const x0 = m.cx + Math.cos(w.start) * rr;
+    const y0 = m.cy - Math.sin(w.start) * rr;
+    const x1 = m.cx + Math.cos(w.end) * rr;
+    const y1 = m.cy - Math.sin(w.end) * rr;
+    // Clockwise along the upper semicircle: left → right, letters sit upright (heads outward).
+    const d = `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${rr.toFixed(1)} ${rr.toFixed(1)} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    const size = slot.gen <= 3 ? 12 : slot.gen === 4 ? 10 : 8;
+    return `<path id="${id}" d="${d}" fill="none"></path><text class="wedge-label curved" font-size="${size}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${name}</textPath></text>`;
+  }
+  let deg = -mid * 180 / Math.PI;
+  if (deg < -90 || deg > 90) deg += 180;
+  const size = slot.gen >= 8 ? 6.5 : slot.gen === 7 ? 7.5 : 8;
+  return `<text class="wedge-label radial" x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${size}" transform="rotate(${deg.toFixed(2)} ${px.toFixed(1)} ${py.toFixed(1)})">${name}</text>`;
+}
+
+function arc(cx, cy, r0, r1, a0, a1) {
+  const p = (r, a) => [cx + Math.cos(a) * r, cy - Math.sin(a) * r];
+  const [x0, y0] = p(r1, a0);
+  const [x1, y1] = p(r1, a1);
+  const [x2, y2] = p(r0, a1);
+  const [x3, y3] = p(r0, a0);
+  const large = a0 - a1 > Math.PI ? 1 : 0;
+  return `M ${x0} ${y0} A ${r1} ${r1} 0 ${large} 1 ${x1} ${y1} L ${x2} ${y2} A ${r0} ${r0} 0 ${large} 0 ${x3} ${y3} Z`;
+}
+
+function compactPositions(slots, gens) {
+  const byGI = new Map(slots.map((s) => [slotKey(s.gen, s.index), s]));
+  const visible = new Set();
+  slots.forEach((slot) => {
+    if (slot.gen === 0) {
+      visible.add(slotKey(0, 0));
+      return;
+    }
+    const parent = byGI.get(slotKey(slot.gen - 1, Math.floor(slot.index / 2)));
+    if (slot.id || (parent && parent.id)) visible.add(slotKey(slot.gen, slot.index));
+  });
+  const yMap = {};
+  let leaf = 0;
+  const maxGen = gens - 1;
+  function hasKids(g, i) {
+    return visible.has(slotKey(g + 1, i * 2)) || visible.has(slotKey(g + 1, i * 2 + 1));
+  }
+  function walk(g, i) {
+    const k = slotKey(g, i);
+    if (!visible.has(k)) return;
+    if (g === maxGen || !hasKids(g, i)) {
+      yMap[k] = leaf;
+      leaf += 1;
+      return;
+    }
+    walk(g + 1, i * 2);
+    walk(g + 1, i * 2 + 1);
+  }
+  walk(0, 0);
+  function yOf(g, i) {
+    const k = slotKey(g, i);
+    if (yMap[k] != null) return yMap[k];
+    const ys = [];
+    if (visible.has(slotKey(g + 1, i * 2))) ys.push(yOf(g + 1, i * 2));
+    if (visible.has(slotKey(g + 1, i * 2 + 1))) ys.push(yOf(g + 1, i * 2 + 1));
+    yMap[k] = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0;
+    return yMap[k];
+  }
+  yOf(0, 0);
+  return { yMap, leafCount: Math.max(leaf, 1), visible, byGI };
+}
+
+function pedigreeMarkup() {
+  const gens = Math.min(Math.max(state.generations, 2), 10);
+  const slots = ancestorSlots(F.homeId, gens);
+  const { yMap, leafCount, visible, byGI } = compactPositions(slots, gens);
+  const cards = [];
+  const lines = [];
+  const colW = gens >= 8 ? 168 : 188;
+  const cardW = gens >= 8 ? 152 : 168;
+  const cardH = 52;
+  const rowH = 58;
+  const top = 28;
+  const height = top + leafCount * rowH + 24;
+  slots.forEach((slot) => {
+    const k = slotKey(slot.gen, slot.index);
+    if (!visible.has(k)) return;
+    const x = 20 + slot.gen * colW;
+    const y = top + yMap[k] * rowH - cardH / 2;
+    const p = slot.id ? person(slot.id) : null;
+    if (!p) {
+      cards.push(`<g class="pedigree-card" transform="translate(${x} ${y})"><rect width="${cardW}" height="${cardH}" rx="8"></rect><text x="10" y="22">${slot.unknownLabel || "Unknown"}</text><text class="sub" x="10" y="38">Untraced</text></g>`);
+    } else {
+      const label = p.name.length > 22 ? p.short + " " + p.surname : p.name;
+      cards.push(`<g class="pedigree-card" role="button" tabindex="0" data-id="${p.id}" transform="translate(${x} ${y})"><rect width="${cardW}" height="${cardH}" rx="8"></rect><text x="10" y="20">${label}</text><text class="sub" x="10" y="38">${dates(p)}</text></g>`);
+    }
+    if (slot.gen > 0) {
+      const parent = byGI.get(slotKey(slot.gen - 1, Math.floor(slot.index / 2)));
+      if (!parent || !visible.has(slotKey(parent.gen, parent.index))) return;
+      const px = 20 + parent.gen * colW + cardW;
+      const py = top + yMap[slotKey(parent.gen, parent.index)] * rowH;
+      const cy = y + cardH / 2;
+      lines.push(`<path d="M${px} ${py} H${px + 8} V${cy} H${x}" fill="none" stroke="#cfc6b6"/>`);
+    }
+  });
+  const extras = [person("harry"), person("richard"), person("stanley"), person("edna")].filter(Boolean);
+  const extraY = height + 18;
+  extras.forEach((p, i) => {
+    cards.push(`<g class="pedigree-card" role="button" tabindex="0" data-id="${p.id}" transform="translate(${20 + i * 176} ${extraY})"><rect width="168" height="46" rx="8"></rect><text x="10" y="18">${p.name}</text><text class="sub" x="10" y="34">${p.relation}</text></g>`);
+  });
+  const width = 20 + gens * colW + 24;
+  const svgH = extraY + 64;
+  return `
+    <div class="pedigree-wrap">
+      <svg class="pedigree-svg" viewBox="0 0 ${width} ${svgH}" width="${width}" height="${svgH}" style="transform: scale(${state.zoom}); transform-origin: 20% 0;">
+        ${lines.join("")}
+        ${cards.join("")}
+      </svg>
+    </div>`;
+}
+
+function bindTree() {
+  $("view-tree").querySelectorAll("[data-id]").forEach((el) => {
+    if (!el.dataset.id) return;
+    el.onclick = () => openPerson(el.dataset.id);
+  });
+  $("view-tree").querySelectorAll(".wedge").forEach((el) => {
+    el.onmousemove = (e) => showHover(e, el.dataset.label);
+    el.onmouseleave = hideHover;
+    if (el.dataset.id) el.onclick = () => openPerson(el.dataset.id);
+  });
+  if (state.layout === "pedigree") {
+    const wrap = $("view-tree").querySelector(".pedigree-wrap");
+    const homeCard = $("view-tree").querySelector(`.pedigree-card[data-id="${F.homeId}"]`);
+    if (wrap && homeCard) {
+      const wrapBox = wrap.getBoundingClientRect();
+      const cardBox = homeCard.getBoundingClientRect();
+      wrap.scrollTop = Math.max(0, cardBox.top - wrapBox.top + wrap.scrollTop - wrap.clientHeight * 0.45);
+      wrap.scrollLeft = 0;
+    }
+  }
+  if (state.layout === "fan") {
+    const wrap = $("fanWrap");
+    const chip = wrap && wrap.querySelector(".person-chip");
+    if (wrap && chip) {
+      wrap.scrollLeft = Math.max(0, chip.offsetLeft + chip.offsetWidth / 2 - wrap.clientWidth / 2);
+      wrap.scrollTop = Math.max(0, chip.offsetTop + chip.offsetHeight / 2 - wrap.clientHeight * 0.72);
+    }
+  }
+}
+
+function showHover(e, label) {
+  let tag = $("hoverTag");
+  if (!tag) {
+    tag = document.createElement("div");
+    tag.id = "hoverTag";
+    tag.className = "hover-tag";
+    $("app").appendChild(tag);
+  }
+  tag.textContent = label;
+  tag.style.left = e.clientX + 12 + "px";
+  tag.style.top = e.clientY + 12 + "px";
+}
+function hideHover() { const tag = $("hoverTag"); if (tag) tag.remove(); }
+
+function openPerson(id) {
+  const p = person(id);
+  if (!p) return;
+  state.selected = id;
+  const drawer = $("drawer");
+  drawer.classList.remove("hidden");
+  drawer.innerHTML = personDrawer(p, "story");
+  bindDrawer(p);
+}
+
+function personDrawer(p, tab) {
+  const arts = (p.sources || []).map((id) => F.sources[id]).filter(Boolean);
+  const family = [
+    p.father && person(p.father),
+    p.mother && person(p.mother),
+    ...(p.spouses || []).map(person),
+    ...(p.siblings || []).map(person),
+    ...(p.children || []).map(person)
+  ].filter(Boolean);
+  let body = "";
+  if (tab === "story") {
+    body = `<p class="story">${p.story}</p>
+      <h3>Artifacts</h3>
+      ${arts.map((a) => `<div class="artifact-row" data-artifact="${a.id}"><div class="thumb">${a.kind}</div><div><strong>${a.title}</strong><div class="meta">${a.year} · ${a.place}</div></div></div>`).join("")}
+      <h3>Life events</h3>
+      ${(p.events || []).map((e) => `<div class="event" data-id="${p.id}"><div><div class="when">${e.date} · ${F.places[e.place]?.name || ""}</div><strong>${e.title}</strong><div class="meta">${e.detail}</div>${e.source && F.sources[e.source] ? `<div class="cite" data-artifact="${e.source}">Source: ${F.sources[e.source].title}</div>` : ""}</div></div>`).join("")}`;
+  } else if (tab === "family") {
+    body = family.map((rel) => `<div class="family-link" data-id="${rel.id}"><div class="avatar">${rel.initials}</div><div><strong>${rel.name}</strong><div class="meta">${rel.relation} · ${dates(rel)}</div></div></div>`).join("") || "<p class='meta'>No further relatives attached.</p>";
+  } else if (tab === "sources") {
+    body = arts.map((a) => `<div class="source-link" data-artifact="${a.id}"><div><strong>${a.title}</strong><div class="meta">${a.citation}</div>${sourceLink(a)}</div></div>`).join("");
+  } else {
+    body = `<div class="note">${p.notes || ""}</div>`;
+  }
+  return `
+    <header>
+      <div>
+        <div class="avatar">${p.initials}</div>
+        <h2>${p.name}</h2>
+        <div class="meta">${p.relation} · ${dates(p)}</div>
+      </div>
+      <button class="icon-btn" id="closeDrawer">×</button>
+    </header>
+    <div class="drawer-actions">
+      <button class="btn" id="showInTree">Show in tree</button>
+    </div>
+    <div class="subtabs">
+      ${["story", "family", "sources", "notes"].map((t) => `<button data-sub="${t}" class="${t === tab ? "active" : ""}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}
+    </div>
+    ${body}`;
+}
+
+function bindDrawer(p) {
+  $("closeDrawer").onclick = closeDrawer;
+  $("showInTree").onclick = () => { setTab("tree"); openPerson(p.id); };
+  document.querySelectorAll("#drawer [data-sub]").forEach((b) => {
+    b.onclick = () => { $("drawer").innerHTML = personDrawer(p, b.dataset.sub); bindDrawer(p); };
+  });
+  document.querySelectorAll("#drawer [data-id]").forEach((el) => el.onclick = () => openPerson(el.dataset.id));
+  document.querySelectorAll("#drawer [data-artifact]").forEach((el) => el.onclick = (ev) => { ev?.stopPropagation(); openViewer(el.dataset.artifact); });
+  document.querySelectorAll("#drawer .ref-link").forEach((el) => el.onclick = (ev) => ev?.stopPropagation());
+}
+
+function closeDrawer() { $("drawer").classList.add("hidden"); }
+
+function renderArtifacts() {
+  const view = $("view-artifacts");
+  const tools = `<div class="gallery-tools"><button data-mode="gallery" class="${state.artifactMode === "gallery" ? "active" : ""}">Gallery</button><button data-mode="index" class="${state.artifactMode === "index" ? "active" : ""}">Index</button></div>`;
+  if (state.artifactMode === "index") {
+    view.innerHTML = `<div class="gallery">${tools}<table class="index-table"><thead><tr><th>Title</th><th>Kind</th><th>Year</th><th>Place</th></tr></thead><tbody>
+      ${sourceList.map((a) => `<tr data-artifact="${a.id}"><td>${a.title}</td><td>${a.kind}</td><td>${a.year}</td><td>${a.place}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  } else {
+    view.innerHTML = `<div class="gallery">${tools}<div class="masonry">
+      ${sourceList.map((a) => `<article class="artifact-card" data-artifact="${a.id}"><div class="paper">${(a.transcription || "").slice(0, 220)}</div><h3>${a.title}</h3><p>${a.kind} · ${a.year}</p></article>`).join("")}
+    </div></div>`;
+  }
+  view.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => { state.artifactMode = b.dataset.mode; renderArtifacts(); });
+  view.querySelectorAll("[data-artifact]").forEach((el) => el.onclick = () => openViewer(el.dataset.artifact));
+}
+
+function openViewer(id) {
+  const idx = sourceList.findIndex((a) => a.id === id);
+  state.viewerIndex = idx < 0 ? 0 : idx;
+  drawViewer();
+}
+
+function drawViewer() {
+  const a = sourceList[state.viewerIndex];
+  if (!a) return;
+  const viewer = $("viewer");
+  viewer.classList.remove("hidden");
+  viewer.innerHTML = `
+    <div class="viewer-stage">
+      <button class="viewer-close" id="closeViewer">×</button>
+      <button class="viewer-nav prev" id="prevArt">‹</button>
+      <button class="viewer-nav next" id="nextArt">›</button>
+      <div class="viewer-paper">${a.transcription}</div>
+    </div>
+    <aside class="viewer-side">
+      <div class="meta">${a.kind} · ${a.year}</div>
+      <h2>${a.title}</h2>
+      <p>${a.citation}</p>
+      ${a.url ? `<p><a class="ref-link light" href="${a.url}" target="_blank" rel="noopener">Open source</a></p>` : ""}
+      <h3>People</h3>
+      ${(a.people || []).map((id) => person(id) ? `<span class="chip" data-id="${id}">${person(id).name}</span>` : "").join("")}
+      <h3>Place</h3>
+      <p>${a.place}</p>
+    </aside>`;
+  $("closeViewer").onclick = () => viewer.classList.add("hidden");
+  $("prevArt").onclick = () => { state.viewerIndex = (state.viewerIndex + sourceList.length - 1) % sourceList.length; drawViewer(); };
+  $("nextArt").onclick = () => { state.viewerIndex = (state.viewerIndex + 1) % sourceList.length; drawViewer(); };
+  viewer.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => { viewer.classList.add("hidden"); setTab("tree"); openPerson(el.dataset.id); });
+}
+
+function allEvents() {
+  return Object.values(people).flatMap((p) => (p.events || []).map((e) => ({ ...e, person: p }))).sort((a, b) => (a.year || 0) - (b.year || 0) || String(a.date).localeCompare(String(b.date)));
+}
+
+function renderTimeline() {
+  $("view-timeline").innerHTML = `<div class="timeline"><h1>Timeline</h1>
+    ${allEvents().map((e) => `<div class="t-item" data-id="${e.person.id}"><div class="yr">${e.year}</div><div><strong>${e.person.name}</strong> · ${e.title}<div class="meta">${e.date} · ${F.places[e.place]?.name || ""}</div><div>${e.detail}</div>${e.source && F.sources[e.source] ? `<div class="cite">Source: ${F.sources[e.source].title}</div>` : ""}</div></div>`).join("")}
+  </div>`;
+  $("view-timeline").querySelectorAll("[data-id]").forEach((el) => el.onclick = () => openPerson(el.dataset.id));
+}
+
+function placeEvents(placeId) {
+  return allEvents().filter((e) => e.place === placeId);
+}
+
+const MAP = { lon0: -2.95, lon1: 1.15, lat0: 51.05, lat1: 54.45, w: 1000, h: 700 };
+const GB_OUTLINE = [
+  [-5.72, 50.07], [-5.05, 50.00], [-3.53, 50.22], [-2.00, 50.58], [-1.10, 50.72],
+  [0.00, 50.82], [1.40, 51.13], [1.45, 51.38], [0.95, 51.45], [0.72, 51.52],
+  [1.15, 51.78], [1.76, 52.48], [1.55, 52.75], [1.30, 52.93], [0.35, 52.93],
+  [0.22, 53.15], [0.40, 53.35], [0.12, 53.55], [0.18, 53.63], [-0.10, 53.72],
+  [-0.08, 54.12], [-1.15, 54.62], [-1.45, 55.00],
+  [-2.00, 55.77], [-1.75, 57.50], [-3.00, 58.64], [-5.00, 58.63], [-6.20, 57.50],
+  [-5.80, 56.50], [-5.10, 56.00], [-5.60, 55.40], [-5.00, 55.00], [-3.60, 54.60],
+  [-3.05, 54.00], [-3.10, 53.40], [-4.30, 53.32], [-4.70, 52.80], [-5.10, 51.80],
+  [-3.00, 51.40], [-4.20, 51.20], [-5.10, 50.20], [-5.72, 50.07]
+];
+const LABEL_OFFSET = {
+  leeds: { dx: -42, dy: 30 },
+  doncaster: { dx: -18, dy: 38 },
+  southyorkshire: { dx: -58, dy: -10 },
+  hull: { dx: -14, dy: 52 },
+  holderness: { dx: 96, dy: -36 },
+  sculcoates: { dx: -102, dy: -10 },
+  hessle: { dx: -78, dy: 40 },
+  drypool: { dx: 28, dy: 58 },
+  london: { dx: -36, dy: 8 },
+  skirlaugh: { dx: 36, dy: -56 },
+  fitling: { dx: 118, dy: -14 },
+  keyingham: { dx: 108, dy: 22 },
+  patrington: { dx: 86, dy: 54 },
+  welwick: { dx: 108, dy: 72 },
+  easington: { dx: 122, dy: 90 },
+  aldbrough: { dx: 128, dy: -52 },
+  beverley: { dx: -118, dy: -50 },
+  pocklington: { dx: -124, dy: -30 },
+  malton: { dx: -36, dy: -46 },
+  pickering: { dx: 8, dy: -54 },
+  greatlimber: { dx: -48, dy: 82 },
+  keelby: { dx: 8, dy: 72 },
+  immingham: { dx: 58, dy: 60 }
+};
+
+function project(lat, lon) {
+  return {
+    x: ((lon - MAP.lon0) / (MAP.lon1 - MAP.lon0)) * MAP.w,
+    y: ((MAP.lat1 - lat) / (MAP.lat1 - MAP.lat0)) * MAP.h
+  };
+}
+
+function outlinePath() {
+  return GB_OUTLINE.map(([lon, lat], i) => {
+    const p = project(lat, lon);
+    return `${i ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+  }).join(" ") + " Z";
+}
+
+function renderPlaces() {
+  const places = Object.values(F.places);
+  const clusters = places.map((pl) => {
+    const count = placeEvents(pl.id).length;
+    const { x, y } = project(pl.lat, pl.lon);
+    const off = LABEL_OFFSET[pl.id] || { dx: 0, dy: 32 };
+    return { ...pl, count, x, y, lx: off.dx, ly: off.dy };
+  });
+  $("view-places").innerHTML = `
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
+        <rect width="1000" height="700" fill="#dce7ea"></rect>
+        <path d="${outlinePath()}" fill="#f4f0e6" stroke="#c9d4d0" stroke-width="2"></path>
+        ${clusters.map((c) => `<g class="cluster" data-place="${c.id}" transform="translate(${c.x} ${c.y})"><circle r="${14 + Math.min(c.count, 8)}"></circle><text class="cluster-count" y="5">${c.count}</text><text class="place-name" x="${c.lx}" y="${c.ly}">${c.name}</text></g>`).join("")}
+      </svg>
+      <div class="places-tools"><span>All years</span></div>
+    </div>`;
+  $("view-places").querySelectorAll("[data-place]").forEach((el) => el.onclick = () => openPlace(el.dataset.place));
+}
+
+function openPlace(id) {
+  const pl = F.places[id];
+  const events = placeEvents(id);
+  const drawer = $("placeDrawer");
+  drawer.classList.remove("hidden");
+  drawer.innerHTML = `
+    <header style="display:flex;justify-content:space-between"><div class="meta">${events.length} events</div><button class="icon-btn" id="closePlace">×</button></header>
+    <h2>${pl.name}</h2>
+    <div class="meta">${pl.region} · ${pl.years}</div>
+    <h3>People & events</h3>
+    ${events.map((e) => `<div class="event" data-id="${e.person.id}"><div class="avatar">${e.person.initials}</div><div><strong>${e.person.name}</strong><div class="meta">${e.person.relation}</div><div>${e.date} · ${e.title}</div><div class="meta">${pl.name}${e.source && F.sources[e.source] ? " · " + F.sources[e.source].title : ""}</div></div></div>`).join("")}`;
+  $("closePlace").onclick = closePlace;
+  drawer.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => openPerson(el.dataset.id));
+}
+function closePlace() { $("placeDrawer").classList.add("hidden"); }
+
+function renderSummary() {
+  const cited = [];
+  const n = (id) => {
+    if (!cited.includes(id)) cited.push(id);
+    return `<sup data-artifact="${id}">${cited.indexOf(id) + 1}</sup>`;
+  };
+  $("view-summary").innerHTML = `
+    <div class="summary">
+      <div class="summary-inner">
+        <h1>The Tong Family</h1>
+
+        <div class="kicker">Tong · Chapter 1 · Doncaster and Hull, generations 1–3</div>
+        <h2>A household in Doncaster</h2>
+        <p>The published electoral roll places Graeme B Tong, Tracey J Tong, Harry J Tong and Elliott J Tong in the same Doncaster household across more than twenty years.${n("electoral")} Elliott Tong — the Doncaster, Leeds and London Elliott, not anyone else of that name — was born on 25 August 1998; Harry on 7 June 1995.${n("powerof10")} Graeme’s birth was registered in Hull in the September quarter of 1963, mother’s maiden name Calvert.${n("freebmd-graeme-birth")} Five years later Richard James Tong was registered in Holderness with the same maiden name.${n("freebmd-richard-birth")}</p>
+        <p>In September quarter 1962 Bernard Tong married Sheila Calvert at St Martin, Hull (FreeBMD 2a/784; Yorkshire BMD WSH/5/90).${n("ybmd-marriage-1962")} They still share a Hull HU12 electoral-roll household.${n("electoral-hull")} Bernard’s birth is the Holderness March 1940 registration, mother’s maiden name Cook, after a second Hull Bernard who married Doreen Johnson in 1951 is set aside.${n("freebmd-bernard-birth")}${n("freebmd-bernard-doreen")}</p>
+        <p>Sheila Calvert’s own birth is now attached: September quarter 1940, Hull 9d/552, Paragon PAR/8/322, mother’s maiden name Greenley.${n("freebmd-sheila-birth")}${n("ybmd-sheila-birth")} The 1934 Sheila M Calvert, mother’s maiden name Howlett, married Cecil G Robinson in 1955 (Hull 2a/366, HW/12/378) and is excluded.${n("freebmd-sheila-robinson")} Her parents are John Walter Calvert and Vera Greenley, married at St Columba in June quarter 1940.${n("ybmd-calvert-greenley")}</p>
+
+        <div class="kicker">Tong · Chapter 2 · Sculcoates and Holderness, generations 4–6</div>
+        <h2>James Bernard Tong and the Lickiss household</h2>
+        <p>James Bernard Tong was registered in Sculcoates in March quarter 1905 (9d/195, SCU/68/379).${n("freebmd-james-birth")} The 1911 census (collection 2352) indexes him as James Bunard Long with George David Long and Emily Long; the 1921 census (collection 63150) restores James Bernard Tong with George David Tong and Emily Tong.${n("census-1911-tong")}${n("census-1921-tong")} He married Elsie M Cook at St Andrew, Drypool, in 1929 (JF/22/319, Sculcoates 9d/272)${n("ybmd-marriage-1929")} and died in Holderness in March quarter 1967, aged 62.${n("freebmd-james-death")} George David Tong was born Skirlaugh December 1871, christened at Fitling on 5 November 1871, married Emily Lickiss in 1897 (SRO/53/1), and died Holderness June 1946, aged 74.${n("freebmd-gdt-birth")}${n("alan-tong-ged")}${n("freebmd-gdt-marriage")}</p>
+        <p>Suddaby Tong, christened Keyingham 29 October 1837, married Elizabeth Baker at Patrington in 1862, was buried at Fitling on 4 March 1895, and his death was registered at Skirlaugh in March 1896, aged 58.${n("freebmd-suddaby-marriage")}${n("freebmd-suddaby-death")} His father David Tong was christened at Welwick on 13 May 1799, married at Keyingham on 3 January 1829, and died there on 1 November 1862.${n("freebmd-david1799-death")}</p>
+
+        <div class="kicker">Tong · Chapter 3 · Across the Humber, generations 6–12</div>
+        <h2>Great Limber, Keelby, Immingham, then Welwick, Keyingham, Fitling and Easington</h2>
+        <p>The next David Tong was christened at Great Limber, Lincolnshire, on 26 March 1767, married Sarah Suddaby at Welwick on 31 August 1794, and died on 12 June 1848 (Patrington 23/53).${n("freebmd-david1767-death")}${n("tongefamily-alan")} His father John Tong, christened about 1736 at Immingham, married Mary Kerk at Keelby on 25 November 1760 after banns on 19 October, 2 November and 16 November, and was buried at Keelby on 7 May 1819.${n("alan-tong-ged")} William Tong and Ann Smith, married at Immingham on 14 May 1734, close the Tong male line on this ten-generation fan.${n("alan-tong-ged")}</p>
+        <p>Sarah Suddaby was christened at Welwick on 6 November 1774, daughter of William Suddaby of Easington and Elizabeth Hobson. William Hopson, christened at Easington on 1 July 1694, is the outermost proven ancestor drawn here. His GEDCOM parents Robert Hobson and Hannah Clark, and Hannah’s parents Michaell Clarke and Hannah Brown, sit one and two generations beyond the fan and are kept in his notes only.${n("alan-tong-ged")}</p>
+
+        <div class="kicker">Cook · Chapter 4 · Cook, Jackson, Parker, Ward</div>
+        <h2>Elsie May Cook’s parents</h2>
+        <p>Elsie May Cook, registered Sculcoates September 1904 and locally at Hessle, is the only East Riding Elsie May Cook of that year in the 1911 and 1921 indexes, each time 1-of-1 with Charles H and Amelia.${n("census-1911-cook")}${n("census-1921-cook")} Charles Herbert Cook was registered Sculcoates March 1876 and married Amelia Jackson in March 1896 (Sculcoates 9d/239).${n("freebmd-chc-birth")}${n("freebmd-chc-marriage")} Amelia was registered Hull June 1877, daughter of James Jackson of Lincolnshire and Eliza Ward of Durham, who married in Hull in 1876 (KS/1/344).${n("freebmd-amelia-birth")}${n("ybmd-jackson-marriage")} Edward Cook, born about 1844 in Hull, married Sarah Jane Parker there in 1872 (SJH/5/259); the 1851 Hull census (collection 8862) places him with George Cook, about 1815, and Mary Cook, about 1813.${n("freebmd-edward-cook-marriage")}${n("census-1851-cook")}</p>
+
+        <div class="kicker">Calvert · Chapter 5 · Calvert, Greenley, Poulsom, Luckup, Lundie</div>
+        <h2>Sheila’s Hull and Malton lines</h2>
+        <p>John Walter Calvert, registered Sculcoates June 1915 with mother’s maiden name Poulsom (DRY/113/106), married Vera Greenley at St Columba in 1940.${n("freebmd-jwc1915-birth")}${n("ybmd-calvert-greenley")} Vera was registered Sculcoates September 1916, mother’s maiden name Luckup (SOC/19/362).${n("freebmd-vera-birth")} His father John Walter Calvert senior, Hull June 1883 (MYT/139/448), married Maud Mary Poulsom in 1907; Maud was registered Sculcoates June 1883, daughter of Richard Poulsom and Mary Ann Lundie, who married at Beverley in 1873.${n("freebmd-jwc1883-birth")}${n("freebmd-calvert-poulsom")}${n("freebmd-poulsom-marriage")} The 1891 and 1901 Sculcoates censuses (collections 6598 and 7814) show a three-generation Calvert household headed by John, born about 1824.${n("census-1891")}</p>
+        <p>Alfred Francis Greenley, Malton March 1877, married Florence Emma Luckup in Hull in 1904 (SJH/10/159).${n("freebmd-alfred-birth")}${n("ybmd-greenley-luckup")} His parents Richard Greenley and Ann Pickard married at Pickering in 1870; Richard’s parents Francis Greenley and Esther Kitching married at Malton in 1841, and Esther is in the 1841 Old Malton census (collection 8978) with John and Martha Kitching.${n("freebmd-greenley-pickard")}${n("freebmd-greenley-kitching")}${n("census-1841")} Florence’s father William Luckup married Ada Hall in Hull in 1878 (HRO/20/177); Ada’s birth is Hull March 1859 (MYT/41/264), and the 1871 Hull census lists her with Thomas Hall and Jane.${n("ybmd-luckup-hall")}${n("ybmd-ada-birth")}${n("census-1871")} Stabler Luckup and Hannah Craven married at Pocklington in 1857; Henry Lundie and Susanna Gardam married there in 1844.${n("freebmd-stabler-marriage")}${n("freebmd-lundie-gardam")}</p>
+
+        <div class="kicker">Smith · Chapter 6 · Still unknown</div>
+        <h2>Tracey J Smith</h2>
+        <p>In March quarter 1988 Graeme B Tong married Smith in Hull, and Tracey J Smith married Tong on the same page, volume 7 page 792.${n("freebmd-marriage-1988")} Her parents are not attached. Three Yorkshire births of Tracey Jane Smith remain leads only: Holderness 1966, mother’s maiden name Dobbs; Doncaster 1967, Gibbs; Doncaster 1969, Priestland.${n("freebmd-tracey-leads")}</p>
+
+        <div class="kicker">Tong · Chapter 7 · Leeds and London</div>
+        <h2>Two brothers leave Yorkshire</h2>
+        <p>Harry studied mathematics at Leeds, founded Leeds Community Consulting, and later worked in London.${n("linkedin-harry")} Elliott followed to Leeds for Mathematics with Finance, graduated in 2019, and moved through EY and Accenture to JPMorganChase.${n("leeds-grad")} He had already spent eight years running for Doncaster Athletics Club, and in 2023 he ran the London Marathon.${n("marathon")}</p>
+
+        <h3>What is still missing</h3>
+        ${F.researchGaps.map((g) => `<p>${g}</p>`).join("")}
+        <h3>References</h3>
+        <ol class="bibliography">
+          ${sourceList.map((a) => `<li><button class="bib-link" data-artifact="${a.id}" type="button">${a.title}</button> · ${a.kind} · ${a.year}. ${a.citation}${a.url ? ` <a class="ref-link" href="${a.url}" target="_blank" rel="noopener">Source</a>` : ""}</li>`).join("")}
+        </ol>
+      </div>
+      <button class="download" id="downloadBtn">Download</button>
+    </div>`;
+  $("view-summary").querySelectorAll("[data-artifact]").forEach((el) => el.onclick = (ev) => { ev?.stopPropagation(); openViewer(el.dataset.artifact); });
+  $("view-summary").querySelectorAll(".ref-link").forEach((el) => el.onclick = (ev) => ev?.stopPropagation());
+  $("downloadBtn").onclick = downloadSummary;
+}
+
+function downloadSummary() {
+  const text = $("view-summary").innerText;
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tong-family-summary.txt";
+  a.click();
+}
+
+function search(q) {
+  const panel = $("searchPanel");
+  if (!q) { panel.classList.add("hidden"); return; }
+  const hits = [
+    ...Object.values(people).filter((p) => (p.name + " " + (p.surname || "") + " " + (p.maiden || "")).toLowerCase().includes(q)).map((p) => ({ type: "person", id: p.id, label: p.name, sub: p.relation })),
+    ...sourceList.filter((a) => (a.title + a.transcription + a.citation).toLowerCase().includes(q)).map((a) => ({ type: "artifact", id: a.id, label: a.title, sub: a.kind })),
+    ...Object.values(F.places).filter((p) => p.name.toLowerCase().includes(q)).map((p) => ({ type: "place", id: p.id, label: p.name, sub: p.region }))
+  ].slice(0, 8);
+  panel.classList.remove("hidden");
+  panel.innerHTML = hits.map((h) => `<button data-type="${h.type}" data-id="${h.id}"><strong>${h.label}</strong><div class="meta">${h.sub}</div></button>`).join("") || "<div class='meta' style='padding:10px'>No matches</div>";
+  panel.querySelectorAll("button").forEach((b) => {
+    b.onclick = () => {
+      panel.classList.add("hidden");
+      $("searchInput").value = "";
+      if (b.dataset.type === "person") { setTab("tree"); openPerson(b.dataset.id); }
+      if (b.dataset.type === "artifact") { setTab("artifacts"); openViewer(b.dataset.id); }
+      if (b.dataset.type === "place") { setTab("places"); openPlace(b.dataset.id); }
+    };
+  });
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2200);
+}
+
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.tab));
+$("homeBtn").onclick = () => setTab("tree");
+$("layoutSelect").onchange = (e) => { state.layout = e.target.value; renderTree(); };
+$("genSelect").onchange = (e) => { state.generations = Number(e.target.value); renderTree(); };
+$("zoomIn").onclick = () => { state.zoom = Math.min(1.8, state.zoom + 0.1); renderTree(); };
+$("zoomOut").onclick = () => { state.zoom = Math.max(0.6, state.zoom - 0.1); renderTree(); };
+$("fullBtn").onclick = () => document.documentElement.requestFullscreen?.();
+$("searchInput").oninput = (e) => search(e.target.value.trim().toLowerCase());
+$("addBtn").onclick = () => { setTab("summary"); toast("Gaps are listed at the end of the summary."); };
+window.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("searchInput").focus(); }
+  if (e.key === "Escape") { closeDrawer(); closePlace(); $("viewer").classList.add("hidden"); $("searchPanel").classList.add("hidden"); }
+});
+
+render();

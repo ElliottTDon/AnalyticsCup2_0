@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Family Tree · Tong</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23c9b8a4'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css?v=17" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="wordmark" id="homeBtn" type="button">Family Tree <span>▾</span></button>
+      <div class="top-actions">
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search" autocomplete="off" />
+          <kbd>⌘K</kbd>
+        </label>
+        <button class="icon-btn" id="addBtn" type="button" title="Research notes">+</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <section class="view" id="view-tree"></section>
+      <section class="view hidden" id="view-artifacts"></section>
+      <section class="view hidden" id="view-timeline"></section>
+      <section class="view hidden" id="view-places"></section>
+      <section class="view hidden" id="view-summary"></section>
+    </main>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="tree" class="active">Tree</button>
+      <button data-tab="artifacts">Artifacts</button>
+      <button data-tab="timeline">Timeline</button>
+      <button data-tab="places">Places</button>
+      <button data-tab="summary">Summary</button>
+    </nav>
+
+    <div class="tree-controls" id="treeControls">
+      <label>
+        <select id="genSelect">
+          <option value="10" selected>10 generations</option>
+          <option value="9">9 generations</option>
+          <option value="8">8 generations</option>
+          <option value="7">7 generations</option>
+          <option value="6">6 generations</option>
+          <option value="5">5 generations</option>
+          <option value="4">4 generations</option>
+          <option value="3">3 generations</option>
+          <option value="2">2 generations</option>
+        </select>
+      </label>
+      <label>
+        <select id="layoutSelect">
+          <option value="fan">Fan chart</option>
+          <option value="pedigree">Pedigree</option>
+        </select>
+      </label>
+      <div class="zoom">
+        <button type="button" id="zoomOut">−</button>
+        <span id="zoomLabel">100%</span>
+        <button type="button" id="zoomIn">+</button>
+      </div>
+      <button class="icon-btn" id="fullBtn" type="button" title="Fullscreen">⛶</button>
+    </div>
+
+    <aside class="drawer hidden" id="drawer"></aside>
+    <div class="place-drawer hidden" id="placeDrawer"></div>
+    <div class="viewer hidden" id="viewer"></div>
+    <div class="search-panel hidden" id="searchPanel"></div>
+    <div class="toast hidden" id="toast"></div>
+  </div>
+  <script src="js/data.js?v=17"></script>
+  <script src="js/app.js?v=17"></script>
+</body>
+</html>

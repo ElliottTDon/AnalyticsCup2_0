@@ -1,0 +1,19 @@
+# Tong family tree
+
+Interactive ten-generation family-history view for Elliott Tong of Doncaster, Leeds and London, born 25 August 1998. Built from public records only. Other people named Elliott Tong, including Elliott Jake Tong of Munich (4 May 2005), are excluded.
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8765 --directory family-tree
+```
+
+Then visit http://localhost:8765
+
+Live on GitHub Pages: https://elliotttdon.github.io/AnalyticsCup2_0/family-tree/
+
+The fan and pedigree default to 10 generations. Empty outer wedges are merged so the chart is not a raw 512-slot grid. The pedigree packs occupied leaves instead of using `2^9` row height.
+
+Lines that reach generation 10 from Elliott are the Tong, Suddaby and Hobson ancestors through James Bernard Tong → George David Tong → Suddaby Tong → David Tong of Welwick → David Tong of Great Limber: William Tong and Ann Smith of Immingham, Sarah Suddaby of Welwick, and William Hopson and Mary Homshaw of Easington. Cook, Jackson and Calvert lines are shorter. Tracey J Smith’s parents are not attached.
+
+Street addresses of living people are omitted. Passport, bank and medical files are not used.

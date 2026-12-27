@@ -1,4 +1,4 @@
-# Deploy docs/ to GitHub Pages without initializing git submodules.
+# Deploy docs/ plus family-tree/ to GitHub Pages without initializing git submodules.
 # The legacy pages-build-deployment workflow fails on the removed opendata
 # gitlink and publishes from repo root (no index.html) → site 404.
 name: Deploy GitHub Pages
@@ -32,10 +32,17 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload docs/ site
+      - name: Assemble site (docs + family-tree)
+        run: |
+          mkdir -p _site
+          cp -R docs/. _site/
+          mkdir -p _site/family-tree
+          cp -R family-tree/. _site/family-tree/
+
+      - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
 
       - name: Deploy
         id: deployment
