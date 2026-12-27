@@ -327,13 +327,20 @@ button { cursor: pointer; }
 .t-item { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .t-item .yr { font-family: var(--serif); font-size: 22px; }
 
-.map-wrap { background: #e7eef1; }
-.map-svg { width: 100%; height: 100%; }
+.map-wrap { background: #d5e3e8; overflow: hidden; cursor: grab; touch-action: none; }
+.map-wrap.dragging { cursor: grabbing; }
+.map-svg { width: 100%; height: 100%; display: block; }
+.map-counties path { stroke: #c3b79f; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.county-name { fill: #8d8474; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+.town-dot { fill: #8a8478; }
+.town-name { fill: #6f6a60; font-size: 11px; font-weight: 500; pointer-events: none; }
 .cluster { cursor: pointer; }
 .cluster circle { fill: #3d4a46; }
-.cluster-count { fill: #fff; font-size: 12px; text-anchor: middle; }
-.place-name { fill: #3f4a46; font-size: 13px; text-anchor: middle; font-weight: 600; }
-.places-tools { position: absolute; right: 22px; bottom: 18px; display: flex; gap: 8px; }
+.cluster-count { fill: #fff; font-size: 11px; text-anchor: middle; }
+.place-name { fill: #2f3834; font-size: 13px; font-weight: 600; }
+.map-zoom { position: absolute; left: 22px; bottom: 78px; z-index: 3; }
+.places-tools { position: absolute; right: 22px; bottom: 78px; display: flex; gap: 8px; align-items: center; z-index: 3; }
+.places-tools button { border: 1px solid var(--line); background: rgba(255,255,255,.8); border-radius: 999px; padding: 8px 12px; }
 
 .place-drawer {
   top: 16px;
@@ -454,4 +461,5 @@ button { cursor: pointer; }
   .viewer-side { display: none; }
   .person-chip { top: 74%; }
   .tree-controls { bottom: 18px; }
+  .map-zoom, .places-tools { bottom: 70px; }
 }

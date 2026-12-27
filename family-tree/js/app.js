@@ -23,7 +23,8 @@ const state = {
   placeId: null,
   panX: 0,
   panY: 0,
-  homeId: readHomeId()
+  homeId: readHomeId(),
+  mapView: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -512,42 +513,61 @@ function placeEvents(placeId) {
 }
 
 const MAP = { lon0: -2.95, lon1: 1.15, lat0: 51.05, lat1: 54.45, w: 1000, h: 700 };
-const GB_OUTLINE = [
-  [-5.72, 50.07], [-5.05, 50.00], [-3.53, 50.22], [-2.00, 50.58], [-1.10, 50.72],
-  [0.00, 50.82], [1.40, 51.13], [1.45, 51.38], [0.95, 51.45], [0.72, 51.52],
-  [1.15, 51.78], [1.76, 52.48], [1.55, 52.75], [1.30, 52.93], [0.35, 52.93],
-  [0.22, 53.15], [0.40, 53.35], [0.12, 53.55], [0.18, 53.63], [-0.10, 53.72],
-  [-0.08, 54.12], [-1.15, 54.62], [-1.45, 55.00],
-  [-2.00, 55.77], [-1.75, 57.50], [-3.00, 58.64], [-5.00, 58.63], [-6.20, 57.50],
-  [-5.80, 56.50], [-5.10, 56.00], [-5.60, 55.40], [-5.00, 55.00], [-3.60, 54.60],
-  [-3.05, 54.00], [-3.10, 53.40], [-4.30, 53.32], [-4.70, 52.80], [-5.10, 51.80],
-  [-3.00, 51.40], [-4.20, 51.20], [-5.10, 50.20], [-5.72, 50.07]
-];
-const LABEL_OFFSET = {
-  leeds: { dx: -42, dy: 30 },
-  doncaster: { dx: -18, dy: 38 },
-  southyorkshire: { dx: -58, dy: -10 },
-  hull: { dx: -14, dy: 52 },
-  holderness: { dx: 96, dy: -36 },
-  sculcoates: { dx: -102, dy: -10 },
-  hessle: { dx: -78, dy: 40 },
-  drypool: { dx: 28, dy: 58 },
-  london: { dx: -36, dy: 8 },
-  skirlaugh: { dx: 36, dy: -56 },
-  fitling: { dx: 118, dy: -14 },
-  keyingham: { dx: 108, dy: 22 },
-  patrington: { dx: 86, dy: 54 },
-  welwick: { dx: 108, dy: 72 },
-  easington: { dx: 122, dy: 90 },
-  aldbrough: { dx: 128, dy: -52 },
-  beverley: { dx: -118, dy: -50 },
-  pocklington: { dx: -124, dy: -30 },
-  malton: { dx: -36, dy: -46 },
-  pickering: { dx: 8, dy: -54 },
-  greatlimber: { dx: -48, dy: 82 },
-  keelby: { dx: 8, dy: 72 },
-  immingham: { dx: 58, dy: 60 }
+const COUNTY_FILL = {
+  "East Riding of Yorkshire": "#efe4cc",
+  "North Yorkshire": "#e4ead4",
+  "South Yorkshire": "#e7e0d2",
+  "West Yorkshire": "#ebe4d4",
+  "Lincolnshire": "#efe6d0",
+  "Greater London": "#eadfd4",
+  "Nottinghamshire": "#e8e3d4",
+  "Derbyshire": "#e6e2d6",
+  "Leicestershire": "#e9e4d6",
+  "Cambridgeshire": "#e7ead8",
+  "Norfolk": "#efe8d6",
+  "Suffolk": "#ece6d4"
 };
+const COUNTY_LABEL = {
+  "East Riding of Yorkshire": "East Riding",
+  "North Yorkshire": "North Yorkshire",
+  "South Yorkshire": "South Yorkshire",
+  "West Yorkshire": "West Yorkshire",
+  "Lincolnshire": "Lincolnshire",
+  "Greater London": "London",
+  "Nottinghamshire": "Nottinghamshire",
+  "Derbyshire": "Derbyshire"
+};
+const CONTEXT_TOWNS = [
+  { name: "York", lat: 53.959, lon: -1.082 },
+  { name: "Sheffield", lat: 53.381, lon: -1.470 },
+  { name: "Bradford", lat: 53.796, lon: -1.759 },
+  { name: "Wakefield", lat: 53.683, lon: -1.498 },
+  { name: "Barnsley", lat: 53.553, lon: -1.479 },
+  { name: "Grimsby", lat: 53.567, lon: -0.080 },
+  { name: "Bridlington", lat: 54.083, lon: -0.192 },
+  { name: "Scarborough", lat: 54.283, lon: -0.399 },
+  { name: "Goole", lat: 53.703, lon: -0.874 },
+  { name: "Scunthorpe", lat: 53.581, lon: -0.650 },
+  { name: "Lincoln", lat: 53.231, lon: -0.541 },
+  { name: "Hornsea", lat: 53.911, lon: -0.168 },
+  { name: "Withernsea", lat: 53.731, lon: 0.034 },
+  { name: "Driffield", lat: 54.005, lon: -0.439 },
+  { name: "Selby", lat: 53.783, lon: -1.069 },
+  { name: "Louth", lat: 53.366, lon: -0.006 },
+  { name: "Boston", lat: 52.978, lon: -0.027 },
+  { name: "Peterborough", lat: 52.573, lon: -0.248 },
+  { name: "Nottingham", lat: 52.954, lon: -1.158 },
+  { name: "Leicester", lat: 52.637, lon: -1.139 },
+  { name: "Cambridge", lat: 52.205, lon: 0.122 },
+  { name: "Harrogate", lat: 53.992, lon: -1.542 }
+];
+const DENSE_PLACES = new Set(["sculcoates", "drypool", "holderness", "hessle", "skirlaugh", "fitling", "keyingham", "patrington", "welwick", "easington", "aldbrough", "greatlimber", "keelby", "immingham", "southyorkshire"]);
+const LABEL_DIRS = [
+  [10, 4], [-10, 4], [10, -12], [-10, -12],
+  [0, 16], [0, -14], [16, 0], [-16, 0],
+  [14, 12], [-14, 12], [14, -16], [-14, -16],
+  [0, 24], [0, -22], [22, 6], [-22, 6]
+];
 
 function project(lat, lon) {
   return {
@@ -556,31 +576,329 @@ function project(lat, lon) {
   };
 }
 
-function outlinePath() {
-  return GB_OUTLINE.map(([lon, lat], i) => {
+function ringPath(ring) {
+  return ring.map(([lon, lat], i) => {
     const p = project(lat, lon);
     return `${i ? "L" : "M"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
   }).join(" ") + " Z";
 }
 
-function renderPlaces() {
-  const places = Object.values(F.places);
-  const clusters = places.map((pl) => {
-    const count = placeEvents(pl.id).length;
+function countyPath(county) {
+  return county.rings.map(ringPath).join(" ");
+}
+
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1];
+    const xj = ring[j][0], yj = ring[j][1];
+    const hit = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+    if (hit) inside = !inside;
+  }
+  return inside;
+}
+
+function onLand(lon, lat) {
+  const counties = (window.MAP_GEO && window.MAP_GEO.counties) || [];
+  return counties.some((county) => county.rings.some((ring) => pointInRing(lon, lat, ring)));
+}
+
+function unproject(x, y) {
+  return {
+    lon: MAP.lon0 + (x / MAP.w) * (MAP.lon1 - MAP.lon0),
+    lat: MAP.lat1 - (y / MAP.h) * (MAP.lat1 - MAP.lat0)
+  };
+}
+
+function countyCentroid(county) {
+  let best = county.rings[0];
+  for (const ring of county.rings) if (ring.length > best.length) best = ring;
+  let x = 0, y = 0;
+  for (const [lon, lat] of best) {
+    const p = project(lat, lon);
+    x += p.x;
+    y += p.y;
+  }
+  return { x: x / best.length, y: y / best.length };
+}
+
+function defaultMapView() {
+  return { k: 1, cx: MAP.w / 2, cy: MAP.h / 2 };
+}
+
+function mapViewBox(view) {
+  const w = MAP.w / view.k;
+  const h = MAP.h / view.k;
+  return `${(view.cx - w / 2).toFixed(2)} ${(view.cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`;
+}
+
+function mapUnitsPerPx(view) {
+  const wrap = document.querySelector(".map-wrap");
+  const width = wrap ? wrap.clientWidth : 1000;
+  return (MAP.w / view.k) / Math.max(width, 1);
+}
+
+function boxesOverlap(a, b) {
+  return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+}
+
+function layoutMapLabels(view) {
+  const unit = mapUnitsPerPx(view);
+  const placed = [];
+  const labels = [];
+  const addBox = (box) => placed.push(box);
+
+  const family = Object.values(F.places).map((pl) => {
     const { x, y } = project(pl.lat, pl.lon);
-    const off = LABEL_OFFSET[pl.id] || { dx: 0, dy: 32 };
-    return { ...pl, count, x, y, lx: off.dx, ly: off.dy };
+    return { ...pl, x, y, count: placeEvents(pl.id).length, priority: 2 };
+  }).sort((a, b) => b.count - a.count);
+
+  family.forEach((pl) => {
+    const r = (10 + Math.min(pl.count, 8)) * unit;
+    addBox({ x1: pl.x - r, y1: pl.y - r, x2: pl.x + r, y2: pl.y + r });
   });
-  $("view-places").innerHTML = `
+
+  Object.entries(COUNTY_LABEL).forEach(([name, short]) => {
+    const county = ((window.MAP_GEO && window.MAP_GEO.counties) || []).find((c) => c.name === name);
+    if (!county) return;
+    const c = countyCentroid(county);
+    const w = short.length * 7.2 * unit;
+    const h = 14 * unit;
+    const tries = [[0, 0], [0, -22], [0, 22], [-36, 0], [36, 0], [-28, -18], [28, -18], [0, -40], [0, 40]];
+    let chosen = c;
+    for (const [dx, dy] of tries) {
+      const x = c.x + dx * unit;
+      const y = c.y + dy * unit;
+      const box = { x1: x - w / 2, y1: y - h / 2, x2: x + w / 2, y2: y + h / 2 };
+      if (placed.some((b) => boxesOverlap(box, b))) continue;
+      chosen = { x, y };
+      addBox(box);
+      break;
+    }
+    if (chosen === c) addBox({ x1: c.x - w / 2, y1: c.y - h / 2, x2: c.x + w / 2, y2: c.y + h / 2 });
+    labels.push({ kind: "county", name: short, x: chosen.x, y: chosen.y });
+  });
+
+  const towns = CONTEXT_TOWNS.map((t) => {
+    const { x, y } = project(t.lat, t.lon);
+    return { ...t, x, y, priority: 1 };
+  });
+
+  const candidates = [
+    ...family.filter((pl) => view.k >= (DENSE_PLACES.has(pl.id) ? 2.05 : 1)),
+    ...towns.filter((t) => view.k >= 1.15 || ["York", "Grimsby", "Sheffield", "Lincoln", "Bridlington"].includes(t.name))
+  ];
+
+  candidates.forEach((item) => {
+    const text = item.name;
+    const tw = Math.max(28, text.length * 6.6) * unit;
+    const th = 14 * unit;
+    let chosen = null;
+    for (const [dx, dy] of LABEL_DIRS) {
+      const lx = item.x + dx * unit * view.k / view.k;
+      const ly = item.y + dy * unit;
+      const geo = unproject(lx, ly);
+      if (!onLand(geo.lon, geo.lat)) continue;
+      const box = {
+        x1: lx + (dx < 0 ? -tw : dx === 0 ? -tw / 2 : 0),
+        y1: ly - th,
+        x2: lx + (dx < 0 ? 0 : dx === 0 ? tw / 2 : tw),
+        y2: ly + 4 * unit
+      };
+      if (placed.some((b) => boxesOverlap(box, b))) continue;
+      chosen = { dx, dy, box, anchor: dx < 0 ? "end" : dx === 0 ? "middle" : "start" };
+      break;
+    }
+    if (!chosen && item.priority === 2) {
+      for (const [dx, dy] of LABEL_DIRS) {
+        const lx = item.x + dx * unit;
+        const ly = item.y + dy * unit;
+        const geo = unproject(lx, ly);
+        if (!onLand(geo.lon, geo.lat)) continue;
+        chosen = {
+          dx,
+          dy,
+          box: {
+            x1: lx + (dx < 0 ? -tw : dx === 0 ? -tw / 2 : 0),
+            y1: ly - th,
+            x2: lx + (dx < 0 ? 0 : dx === 0 ? tw / 2 : tw),
+            y2: ly + 4 * unit
+          },
+          anchor: dx < 0 ? "end" : dx === 0 ? "middle" : "start"
+        };
+        break;
+      }
+    }
+    if (!chosen) return;
+    addBox(chosen.box);
+    labels.push({
+      kind: item.priority === 2 ? "place" : "town",
+      id: item.id,
+      name: text,
+      x: item.x,
+      y: item.y,
+      dx: chosen.dx,
+      dy: chosen.dy,
+      anchor: chosen.anchor
+    });
+  });
+  return labels;
+}
+
+function mapMarkup() {
+  const view = state.mapView || defaultMapView();
+  const counties = (window.MAP_GEO && window.MAP_GEO.counties) || [];
+  const labels = layoutMapLabels(view);
+  const places = Object.values(F.places).map((pl) => {
+    const { x, y } = project(pl.lat, pl.lon);
+    return { ...pl, x, y, count: placeEvents(pl.id).length };
+  });
+  const inv = (1 / view.k).toFixed(4);
+  return `
     <div class="map-wrap">
-      <svg class="map-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
-        <rect width="1000" height="700" fill="#dce7ea"></rect>
-        <path d="${outlinePath()}" fill="#f4f0e6" stroke="#c9d4d0" stroke-width="2"></path>
-        ${clusters.map((c) => `<g class="cluster" data-place="${c.id}" transform="translate(${c.x} ${c.y})"><circle r="${14 + Math.min(c.count, 8)}"></circle><text class="cluster-count" y="5">${c.count}</text><text class="place-name" x="${c.lx}" y="${c.ly}">${c.name}</text></g>`).join("")}
+      <svg class="map-svg" viewBox="${mapViewBox(view)}" preserveAspectRatio="xMidYMid meet">
+        <rect x="-400" y="-400" width="1800" height="1500" fill="#d5e3e8"></rect>
+        <g class="map-counties">
+          ${counties.map((c) => `<path d="${countyPath(c)}" fill="${COUNTY_FILL[c.name] || "#f3eee3"}" fill-rule="evenodd"></path>`).join("")}
+        </g>
+        <g class="map-labels">
+          ${labels.filter((l) => l.kind === "county").map((l) => `<text class="county-name" transform="translate(${l.x} ${l.y}) scale(${inv})" text-anchor="middle">${l.name}</text>`).join("")}
+          ${labels.filter((l) => l.kind === "town").map((l) => `<g transform="translate(${l.x} ${l.y}) scale(${inv})"><circle class="town-dot" r="2.2"></circle><text class="town-name" x="${l.dx}" y="${l.dy}" text-anchor="${l.anchor}">${l.name}</text></g>`).join("")}
+        </g>
+        <g class="map-places">
+          ${places.map((c) => {
+            const lab = labels.find((l) => l.kind === "place" && l.id === c.id);
+            const r = 8 + Math.min(c.count, 8);
+            return `<g class="cluster" data-place="${c.id}" transform="translate(${c.x} ${c.y}) scale(${inv})"><circle r="${r}"></circle><text class="cluster-count" y="4">${c.count}</text>${lab ? `<text class="place-name" x="${lab.dx}" y="${lab.dy}" text-anchor="${lab.anchor}">${lab.name}</text>` : ""}</g>`;
+          }).join("")}
+        </g>
       </svg>
-      <div class="places-tools"><span>All years</span></div>
+      <div class="map-zoom zoom">
+        <button type="button" id="mapZoomOut">−</button>
+        <span id="mapZoomLabel">${Math.round(view.k * 100)}%</span>
+        <button type="button" id="mapZoomIn">+</button>
+      </div>
+      <div class="places-tools">
+        <button type="button" id="mapReset">Reset</button>
+        <span>Scroll to zoom</span>
+      </div>
     </div>`;
-  $("view-places").querySelectorAll("[data-place]").forEach((el) => el.onclick = () => openPlace(el.dataset.place));
+}
+
+function applyMapView() {
+  const svg = document.querySelector(".map-svg");
+  if (!svg || !state.mapView) return;
+  svg.setAttribute("viewBox", mapViewBox(state.mapView));
+  const inv = 1 / state.mapView.k;
+  svg.querySelectorAll(".map-labels > *, .map-places > *").forEach((el) => {
+    const t = el.getAttribute("transform") || "";
+    const m = t.match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);
+    if (!m) return;
+    el.setAttribute("transform", `translate(${m[1]} ${m[2]}) scale(${inv})`);
+  });
+  if ($("mapZoomLabel")) $("mapZoomLabel").textContent = Math.round(state.mapView.k * 100) + "%";
+}
+
+function clampMapView(view) {
+  view.k = Math.max(0.85, Math.min(10, view.k));
+  const w = MAP.w / view.k;
+  const h = MAP.h / view.k;
+  view.cx = Math.max(w / 2 - 80, Math.min(MAP.w - w / 2 + 80, view.cx));
+  view.cy = Math.max(h / 2 - 80, Math.min(MAP.h - h / 2 + 80, view.cy));
+  return view;
+}
+
+function zoomMapAt(factor, clientX, clientY) {
+  const wrap = document.querySelector(".map-wrap");
+  const svg = document.querySelector(".map-svg");
+  if (!wrap || !svg || !state.mapView) return;
+  const rect = svg.getBoundingClientRect();
+  const view = state.mapView;
+  const vb = mapViewBox(view).split(" ").map(Number);
+  const px = (clientX - rect.left) / rect.width;
+  const py = (clientY - rect.top) / rect.height;
+  const mx = vb[0] + px * vb[2];
+  const my = vb[1] + py * vb[3];
+  const next = clampMapView({ k: view.k * factor, cx: view.cx, cy: view.cy });
+  const nw = MAP.w / next.k;
+  const nh = MAP.h / next.k;
+  next.cx = mx - (px - 0.5) * nw;
+  next.cy = my - (py - 0.5) * nh;
+  state.mapView = clampMapView(next);
+  renderPlaces(true);
+}
+
+function renderPlaces(keepView) {
+  if (!state.mapView) state.mapView = defaultMapView();
+  $("view-places").innerHTML = mapMarkup();
+  bindMap();
+}
+
+function bindMap() {
+  const wrap = document.querySelector(".map-wrap");
+  const svg = document.querySelector(".map-svg");
+  if (!wrap || !svg) return;
+  let dragging = false;
+  let moved = false;
+  let lastX = 0;
+  let lastY = 0;
+  wrap.querySelectorAll("[data-place]").forEach((el) => {
+    el.onclick = (ev) => {
+      if (moved) {
+        ev.preventDefault();
+        return;
+      }
+      openPlace(el.dataset.place);
+    };
+  });
+  $("mapZoomIn").onclick = () => {
+    const rect = wrap.getBoundingClientRect();
+    zoomMapAt(1.25, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  };
+  $("mapZoomOut").onclick = () => {
+    const rect = wrap.getBoundingClientRect();
+    zoomMapAt(0.8, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  };
+  $("mapReset").onclick = () => {
+    state.mapView = defaultMapView();
+    renderPlaces(true);
+  };
+  wrap.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    zoomMapAt(ev.deltaY < 0 ? 1.12 : 0.89, ev.clientX, ev.clientY);
+  }, { passive: false });
+  wrap.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest("button")) return;
+    dragging = true;
+    moved = false;
+    lastX = ev.clientX;
+    lastY = ev.clientY;
+    wrap.classList.add("dragging");
+    wrap.setPointerCapture(ev.pointerId);
+  });
+  wrap.addEventListener("pointermove", (ev) => {
+    if (!dragging || !state.mapView) return;
+    const dx = ev.clientX - lastX;
+    const dy = ev.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    lastX = ev.clientX;
+    lastY = ev.clientY;
+    const rect = svg.getBoundingClientRect();
+    const vbW = MAP.w / state.mapView.k;
+    const vbH = MAP.h / state.mapView.k;
+    state.mapView.cx -= dx * (vbW / rect.width);
+    state.mapView.cy -= dy * (vbH / rect.height);
+    clampMapView(state.mapView);
+    applyMapView();
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    wrap.classList.remove("dragging");
+    if (moved) renderPlaces(true);
+  };
+  wrap.addEventListener("pointerup", endDrag);
+  wrap.addEventListener("pointercancel", endDrag);
 }
 
 function openPlace(id) {
