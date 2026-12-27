@@ -9,6 +9,7 @@
   --tong: #c9b8a4;
   --smith: #b7c9a8;
   --dobbs: #c9b48a;
+  --wink: #c5b7c9;
   --calvert: #b7c3d4;
   --cook: #d4c0b0;
   --friel: #c9c0d4;
@@ -165,6 +166,9 @@ button { cursor: pointer; }
   position: relative;
   margin: 0 auto;
 }
+.fan-stage {
+  position: relative;
+}
 .pedigree-wrap { overflow: auto; padding: 64px 20px 80px; }
 .fan-svg { display: block; max-width: none; height: auto; }
 .pedigree-svg { display: block; margin: 0 auto; height: auto; max-width: none; }
@@ -197,6 +201,24 @@ button { cursor: pointer; }
 }
 .person-chip strong { display: block; font-size: 12px; font-weight: 600; }
 .person-chip span { color: var(--muted); font-size: 11px; }
+.family-branch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px 4px;
+}
+.family-chip {
+  border: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px 10px;
+  min-width: 88px;
+  text-align: center;
+}
+.family-chip strong { display: block; font-size: 12px; font-weight: 600; }
+.family-chip span { color: var(--muted); font-size: 11px; }
 
 .wedge { cursor: pointer; transition: opacity .15s ease; stroke: rgba(243, 239, 230, 0.72); stroke-width: 1px; }
 .wedge-empty, .wedge-bg { stroke: rgba(243, 239, 230, 0.45); stroke-width: 0.8px; pointer-events: none; }
@@ -336,8 +358,8 @@ button { cursor: pointer; }
 .town-name { fill: #6f6a60; font-size: 11px; font-weight: 500; pointer-events: none; }
 .cluster { cursor: pointer; }
 .cluster circle { fill: #3d4a46; }
-.cluster-count { fill: #fff; font-size: 11px; text-anchor: middle; }
-.place-name { fill: #2f3834; font-size: 13px; font-weight: 600; }
+.cluster-count { fill: #fff; font-size: 11px; text-anchor: middle; pointer-events: none; }
+.place-name { fill: #2f3834; font-size: 13px; font-weight: 600; cursor: pointer; }
 .map-zoom { position: absolute; left: 22px; bottom: 78px; z-index: 3; }
 .places-tools { position: absolute; right: 22px; bottom: 78px; display: flex; gap: 8px; align-items: center; z-index: 3; }
 .places-tools button { border: 1px solid var(--line); background: rgba(255,255,255,.8); border-radius: 999px; padding: 8px 12px; }

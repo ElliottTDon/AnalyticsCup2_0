@@ -130,8 +130,12 @@ window.FAMILY = {
       "deathYear": null,
       "living": true,
       "maiden": null,
-      "spouses": [],
-      "children": [],
+      "spouses": [
+        "alexandra"
+      ],
+      "children": [
+        "otto"
+      ],
       "siblings": [
         "elliott"
       ],
@@ -183,21 +187,30 @@ window.FAMILY = {
           "title": "IHS Markit / S&P Global",
           "detail": "Product roles, later Head of AI Product at S&P Global Energy Horizons.",
           "source": "linkedin-harry"
+        },
+        {
+          "year": 2026,
+          "date": "Nov–Dec 2026",
+          "place": "chelsea",
+          "title": "Son born",
+          "detail": "Family: in the past month, Harry James Tong and Alexandra Wink had a son, Otto Arthur Tong, in Chelsea. The exact day was not given. A birth this recent is not yet in the public GRO index.",
+          "source": "family-otto"
         }
       ],
       "sources": [
         "powerof10",
         "electoral",
         "companies-house",
-        "linkedin-harry"
+        "linkedin-harry",
+        "family-otto"
       ],
-      "notes": "Brother relationship is inferred: Harry J Tong and Elliott J Tong share a Doncaster household with Graeme B Tong and Tracey J Tong across the published electoral rolls.",
-      "story": "Harry Tong was born on 7 June 1995. He appears with Elliott on the Doncaster household electoral roll, studied mathematics at Leeds, founded Leeds Community Consulting, and later moved into product leadership in London.",
+      "notes": "Family: full name Harry James Tong. Brother relationship is inferred: Harry J Tong and Elliott J Tong share a Doncaster household with Graeme B Tong and Tracey J Tong across the published electoral rolls. Family: in the past month, Harry James Tong and Alexandra Wink had a son, Otto Arthur Tong, in Chelsea.",
+      "story": "Harry James Tong was born on 7 June 1995. He appears with Elliott on the Doncaster household electoral roll, studied mathematics at Leeds, founded Leeds Community Consulting, and later moved into product leadership in London. Family information records the birth of his son Otto Arthur Tong in Chelsea in the past month.",
       "birthPlace": "doncaster",
       "birth": "7 Jun 1995",
       "birthYear": 1995,
       "id": "harry",
-      "name": "Harry Tong",
+      "name": "Harry James Tong",
       "short": "Harry",
       "initials": "HT",
       "sex": "M",
@@ -286,7 +299,7 @@ window.FAMILY = {
           "date": "24 Oct 1966",
           "place": "holderness",
           "title": "Birth",
-          "detail": "Family: born 24 October 1966 as Tracey Jane Smith. That Monday falls in the December quarter. Probable GRO birth: December quarter 1966, mother’s maiden name Dobbs, Holderness, volume 2A page 90. The index does not give the day. Parents attached as the Probable couple Arthur E Smith and Helen Dobbs.",
+          "detail": "Family: born 24 October 1966 as Tracey Jane Smith. That Monday falls in the December quarter. Probable GRO birth: December quarter 1966, mother’s maiden name Dobbs, Holderness, volume 2A page 90. The index does not give the day. Family confirms her parents as Helen Dobbs and Arthur E Smith.",
           "source": "freebmd-tracey-birth-1966"
         },
         {
@@ -294,7 +307,7 @@ window.FAMILY = {
           "date": "Family",
           "place": "keyingham",
           "title": "Keyingham",
-          "detail": "Family: Arthur Smith and Helen Smith lived in Keyingham. Street address omitted.",
+          "detail": "Family: Arthur Edmund Smith and Helen Smith lived in Keyingham. Street address omitted.",
           "source": "family-tracey"
         },
         {
@@ -329,8 +342,8 @@ window.FAMILY = {
         "electoral",
         "freebmd-tracey-leads"
       ],
-      "notes": "Family: full name Tracey Jane Smith, born 24 October 1966, parents Arthur Smith and Helen Smith, who lived in Keyingham. Maiden name Smith is also on the 1988 Hull marriage index. The only England and Wales Tracey Jane Smith birth in 1966 in Yorkshire is Holderness December quarter, mother’s maiden name Dobbs, 2A/90; that birth is Probable. 24 October 1966 was a Monday in that quarter, so the family date is consistent with the index, which does not give the day. Doncaster 1967 Gibbs and Doncaster 1969 Priestland are excluded by the 1966 birth year. Parents are attached as Probable: Arthur E Smith and Helen Dobbs, married at St Michael and All Angels, North Hull, in March quarter 1948 (Hull 2a/478; Yorkshire BMD HX/2/8), the only Smith–Dobbs marriage in Hull or Holderness in 1940–1966. Holderness Smith births with mother’s maiden name Dobbs then run from 1949 to Tracey Jane in 1966. A certificate naming Arthur Smith and Helen, formerly Dobbs, would still confirm the attachment. Helen Dobbs’s birth is Probable: Sculcoates March quarter 1929, mother’s maiden name Townend, 9d/343. The only other Helen Dobbs birth in England and Wales in 1918–1932 is Hull June quarter 1923, mother’s maiden name Bainton; that Helen married George Griffin at Hull Register Office in September 1941, and Hull Griffin births with mother’s maiden name Dobbs continue to March 1949, after the 1948 Smith marriage. Arthur E Smith’s own birth is Probable: Hull March quarter 1923, mother’s maiden name Mears, 9d/547. Candidate grandparents, not attached: Edward Smith and Minnie Mears, married at St Mary and St Peter, Hull, in 1919; James Dobbs and Alice Townend, married at St Paul, Hull, in 1923.",
-      "story": "Tracey Jane Tong, née Smith, was born on 24 October 1966. Her parents, Arthur Smith and Helen Smith, lived in Keyingham. She married Graeme B Tong in Hull on 3 September 1988. The Doncaster electoral roll lists Tracey J Tong with Graeme, Harry and Elliott from 2002 to 2026.",
+      "notes": "Family: full name Tracey Jane Smith, born 24 October 1966. The family confirms her parents as Helen Dobbs and Arthur E Smith, and names her father in full as Arthur Edmund Smith. An earlier family note named the parents as Arthur Smith and Helen Smith, who lived in Keyingham. Maiden name Smith is also on the 1988 Hull marriage index. The only England and Wales Tracey Jane Smith birth in 1966 in Yorkshire is Holderness December quarter, mother’s maiden name Dobbs, 2A/90; that birth is Probable. 24 October 1966 was a Monday in that quarter, so the family date is consistent with the index, which does not give the day. Doncaster 1967 Gibbs and Doncaster 1969 Priestland are excluded by the 1966 birth year. Indexes usually shorten middle names, so Arthur Edmund Smith appears as Arthur E Smith. FreeBMD and Yorkshire BMD have no birth or marriage indexed as Arthur Edmund Smith in the relevant years. The Probable index father is Arthur E Smith, born Hull March quarter 1923, mother’s maiden name Mears, who married Helen Dobbs at St Michael and All Angels, North Hull, in March quarter 1948 (Hull 2a/478; Yorkshire BMD HX/2/8). That is the only Smith–Dobbs marriage in Hull or Holderness in 1940–1966. A 1948 Doncaster marriage of Arthur E Smith and Jean Sayer is a different man. Holderness Smith births with mother’s maiden name Dobbs then run from 1949 to Tracey Jane in 1966. A birth certificate naming the parents would still confirm the index attachments. Helen Dobbs’s birth is Probable: Sculcoates March quarter 1929, mother’s maiden name Townend, 9d/343. The only other Helen Dobbs birth in England and Wales in 1918–1932 is Hull June quarter 1923, mother’s maiden name Bainton; that Helen married George Griffin at Hull Register Office in September 1941. Candidate grandparents, not attached: Edward Smith and Minnie Mears, married at St Mary and St Peter, Hull, in 1919; James Dobbs and Alice Townend, married at St Paul, Hull, in 1923.",
+      "story": "Tracey Jane Tong, née Smith, was born on 24 October 1966. The family confirms her parents as Helen Dobbs and Arthur E Smith, and names her father in full as Arthur Edmund Smith. She married Graeme B Tong in Hull on 3 September 1988. The Doncaster electoral roll lists Tracey J Tong with Graeme, Harry and Elliott from 2002 to 2026.",
       "birthPlace": "holderness",
       "birth": "24 Oct 1966",
       "birthYear": 1966,
@@ -378,7 +391,7 @@ window.FAMILY = {
           "date": "Family",
           "place": "keyingham",
           "title": "Keyingham",
-          "detail": "Family: Arthur Smith and Helen Smith lived in Keyingham. Street address omitted.",
+          "detail": "Family: Arthur Edmund Smith and Helen Smith lived in Keyingham. Street address omitted.",
           "source": "family-tracey"
         }
       ],
@@ -389,13 +402,13 @@ window.FAMILY = {
         "ybmd-smith-mears-1919",
         "freebmd-smith-dobbs-holderness"
       ],
-      "notes": "Attached as Tracey Jane Smith’s father on Probable evidence: family names Arthur Smith; the 1948 Hull marriage of Arthur E Smith and Helen Dobbs is the only Smith–Dobbs marriage in Hull or Holderness in 1940–1966; Holderness Smith births with mother’s maiden name Dobbs then run to Tracey Jane in December 1966. Birth identified as Hull March quarter 1923, mother’s maiden name Mears. Candidate parents Edward Smith and Minnie Mears, married Hull 1919, are not attached. Sibling births with mother’s maiden name Mears, and Holderness Smith–Dobbs births before 1966, are leads only. No matching death was found in FreeBMD through 1996.",
-      "story": "Arthur E Smith’s birth was registered in Hull in the March quarter of 1923, mother’s maiden name Mears. He married Helen Dobbs at St Michael and All Angels, North Hull, in March quarter 1948. Family information places Arthur Smith and Helen Smith in Keyingham.",
+      "notes": "The family confirms Tracey Jane Smith’s father as Arthur E Smith and names him in full as Arthur Edmund Smith. Indexes shorten that name to Arthur E Smith. The 1948 Hull marriage of Arthur E Smith and Helen Dobbs is the only Smith–Dobbs marriage in Hull or Holderness in 1940–1966; Holderness Smith births with mother’s maiden name Dobbs then run to Tracey Jane in December 1966. Birth identified as Hull March quarter 1923, mother’s maiden name Mears, still Probable on the indexes. No Yorkshire birth or marriage is indexed under the full name Arthur Edmund Smith in those years. The 1948 Doncaster marriage of Arthur E Smith and Jean Sayer is excluded. Candidate parents Edward Smith and Minnie Mears, married Hull 1919, are not attached. Sibling births with mother’s maiden name Mears, and Holderness Smith–Dobbs births before 1966, are leads only. No matching death was found in FreeBMD through 1996.",
+      "story": "Arthur Edmund Smith, recorded in the indexes as Arthur E Smith, is Tracey Jane Smith’s father. The family confirms him and Helen Dobbs as her parents. His Probable birth was registered in Hull in the March quarter of 1923, mother’s maiden name Mears. He married Helen Dobbs at St Michael and All Angels, North Hull, in March quarter 1948. Family information places him in Keyingham.",
       "birthPlace": "hull",
       "birth": "Mar quarter 1923",
       "birthYear": 1923,
       "id": "arthur_smith",
-      "name": "Arthur E Smith",
+      "name": "Arthur Edmund Smith",
       "short": "Arthur",
       "initials": "AS",
       "sex": "M",
@@ -438,7 +451,7 @@ window.FAMILY = {
           "date": "Family",
           "place": "keyingham",
           "title": "Keyingham",
-          "detail": "Family: Arthur Smith and Helen Smith lived in Keyingham. Street address omitted.",
+          "detail": "Family: Arthur Edmund Smith and Helen Smith lived in Keyingham. Street address omitted.",
           "source": "family-tracey"
         }
       ],
@@ -451,8 +464,8 @@ window.FAMILY = {
         "ybmd-dobbs-townend-1923",
         "freebmd-smith-dobbs-holderness"
       ],
-      "notes": "Attached as Tracey Jane Smith’s mother on Probable evidence: family names Helen Smith; Helen Dobbs married Arthur E Smith in Hull in March 1948; Tracey’s Probable Holderness birth gives mother’s maiden name Dobbs. Birth identified as Sculcoates March quarter 1929, mother’s maiden name Townend. The other Helen Dobbs, Hull June 1923, mother’s maiden name Bainton, married George Griffin in 1941 and is excluded. Candidate parents James Dobbs and Alice Townend, married Hull 1923, are not attached. Dobbs births with mother’s maiden name Townend are leads only. No matching death was found in FreeBMD through 1996.",
-      "story": "Helen Smith, née Dobbs, was registered in Sculcoates in the March quarter of 1929, mother’s maiden name Townend. She married Arthur E Smith at St Michael and All Angels, North Hull, in March quarter 1948. Family information places Helen Smith and Arthur Smith in Keyingham.",
+      "notes": "The family confirms Tracey Jane Smith’s mother as Helen Dobbs. An earlier family note named Helen Smith. Helen Dobbs married Arthur E Smith in Hull in March 1948, and Tracey’s Probable Holderness birth gives mother’s maiden name Dobbs. Birth identified as Sculcoates March quarter 1929, mother’s maiden name Townend, still Probable on the indexes. The other Helen Dobbs, Hull June 1923, mother’s maiden name Bainton, married George Griffin in 1941 and is excluded. Candidate parents James Dobbs and Alice Townend, married Hull 1923, are not attached. Dobbs births with mother’s maiden name Townend are leads only. No matching death was found in FreeBMD through 1996.",
+      "story": "Helen Smith, née Dobbs, is Tracey Jane Smith’s mother. The family confirms Helen Dobbs and Arthur E Smith as Tracey’s parents. Helen Dobbs was registered in Sculcoates in the March quarter of 1929, mother’s maiden name Townend, and married Arthur E Smith at St Michael and All Angels, North Hull, in March quarter 1948.",
       "birthPlace": "sculcoates",
       "birth": "Mar quarter 1929",
       "birthYear": 1929,
@@ -4017,6 +4030,82 @@ window.FAMILY = {
       "sex": "F",
       "relation": "6th great-grandmother",
       "surname": "Luckup"
+    },
+    "alexandra": {
+      "death": null,
+      "deathYear": null,
+      "living": true,
+      "maiden": "Wink",
+      "spouses": [
+        "harry"
+      ],
+      "children": [
+        "otto"
+      ],
+      "siblings": [],
+      "events": [
+        {
+          "year": 2026,
+          "date": "Nov–Dec 2026",
+          "place": "chelsea",
+          "title": "Son born",
+          "detail": "Family: Alexandra Wink and Harry James Tong had a son, Otto Arthur Tong, in Chelsea in the past month. No marriage date was supplied. Street address omitted.",
+          "source": "family-otto"
+        }
+      ],
+      "sources": [
+        "family-otto"
+      ],
+      "notes": "Family: Alexandra Wink is the mother of Otto Arthur Tong, born in Chelsea in the past month, with Harry James Tong as father. No birth date, marriage, or street address was supplied.",
+      "story": "Alexandra Wink is named by the family as the mother of Otto Arthur Tong, born in Chelsea in the past month.",
+      "birthPlace": null,
+      "birth": null,
+      "birthYear": null,
+      "id": "alexandra",
+      "name": "Alexandra Wink",
+      "short": "Alexandra",
+      "initials": "AW",
+      "sex": "F",
+      "relation": "Sister-in-law",
+      "surname": "Wink",
+      "father": null,
+      "mother": null
+    },
+    "otto": {
+      "death": null,
+      "deathYear": null,
+      "living": true,
+      "maiden": null,
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "events": [
+        {
+          "year": 2026,
+          "date": "Nov–Dec 2026",
+          "place": "chelsea",
+          "title": "Birth",
+          "detail": "Family: Otto Arthur Tong was born in the past month in Chelsea, son of Harry James Tong and Alexandra Wink. The exact day was not given. Street address omitted.",
+          "source": "family-otto"
+        }
+      ],
+      "sources": [
+        "family-otto"
+      ],
+      "notes": "Family: Otto Arthur Tong was born in the past month to Harry James Tong and Alexandra Wink in Chelsea. Today is 27 December 2026, so the birth falls in about late November or December 2026. No exact day or GRO reference was supplied. A birth this recent will not yet appear in FreeBMD.",
+      "story": "Otto Arthur Tong was born in Chelsea in the past month, son of Harry James Tong and Alexandra Wink.",
+      "birthPlace": "chelsea",
+      "birth": "Nov–Dec 2026",
+      "birthYear": 2026,
+      "id": "otto",
+      "name": "Otto Arthur Tong",
+      "short": "Otto",
+      "initials": "OT",
+      "sex": "M",
+      "relation": "Nephew",
+      "surname": "Tong",
+      "father": "harry",
+      "mother": "alexandra"
     }
   },
   "places": {
@@ -4083,6 +4172,14 @@ window.FAMILY = {
       "lat": 51.5074,
       "lon": -0.1278,
       "years": "2018–2026"
+    },
+    "chelsea": {
+      "id": "chelsea",
+      "name": "Chelsea",
+      "region": "London",
+      "lat": 51.4875,
+      "lon": -0.1687,
+      "years": "2026"
     },
     "southyorkshire": {
       "id": "southyorkshire",
@@ -4540,7 +4637,7 @@ window.FAMILY = {
     },
     "family-tracey": {
       "url": "",
-      "transcription": "Family facts supplied for this tree:\nTracey Jane Smith, born 24 October 1966.\nParents: Arthur Smith and Helen Smith.\nArthur and Helen lived in Keyingham.\nGraeme Tong and Tracey married on 3 September 1988.\nStreet addresses omitted.",
+      "transcription": "Family facts supplied for this tree:\nTracey Jane Smith, born 24 October 1966.\nParents confirmed: Helen Dobbs and Arthur E Smith.\nFather named in full: Arthur Edmund Smith.\nEarlier note: parents Arthur Smith and Helen Smith, who lived in Keyingham.\nGraeme Tong and Tracey married on 3 September 1988.\nStreet addresses omitted.",
       "citation": "Family information supplied during this research. Used as identity and date evidence, not as a substitute for certificates.",
       "people": [
         "tracey",
@@ -4553,6 +4650,21 @@ window.FAMILY = {
       "kind": "Family information",
       "id": "family-tracey",
       "title": "Family: Tracey Jane Smith, Keyingham, and the 1988 wedding"
+    },
+    "family-otto": {
+      "url": "",
+      "transcription": "Family facts supplied for this tree:\nOtto Arthur Tong born in the past month.\nParents: Harry James Tong and Alexandra Wink.\nPlace: Chelsea.\nExact day not given.\nNo marriage date supplied.\nStreet addresses omitted.",
+      "citation": "Family information supplied during this research. Used as identity, parent and place evidence. The birth is too recent for the public GRO index.",
+      "people": [
+        "otto",
+        "harry",
+        "alexandra"
+      ],
+      "place": "Chelsea",
+      "year": "2026",
+      "kind": "Family information",
+      "id": "family-otto",
+      "title": "Family: birth of Otto Arthur Tong"
     },
     "freebmd-tracey-birth-1966": {
       "url": "https://www.freebmd.org.uk/cgi/information.pl?r=235783922:6968",
@@ -5683,7 +5795,8 @@ window.FAMILY = {
     "Bernard’s 1940 Holderness birth remains identified by elimination against the 1925 Sculcoates birth and the 1951 Hull marriage to Doreen Johnson. A certificate would confirm it.",
     "Sheila Calvert’s 1940 Hull birth (MMN Greenley, Paragon PAR/8/322) is now attached; the 1934 Howlett Sheila who married Cecil G Robinson in 1955 is excluded.",
     "James Bernard Tong’s parents George David Tong and Emily Lickiss, and Elsie May Cook’s parents Charles Herbert Cook and Amelia Jackson, are attached from the 1911 and 1921 census households.",
-    "Tracey Jane Smith’s family birth date is 24 October 1966. Her Holderness December 1966 birth, mother’s maiden name Dobbs, is Probable. Arthur E Smith and Helen Dobbs, married at North Hull in March 1948, are attached as her Probable parents; a birth certificate would still confirm that attachment. Helen Dobbs’s birth is Probable as Sculcoates March 1929, mother’s maiden name Townend; the Hull 1923 Helen married George Griffin in 1941. Arthur E Smith’s birth is Probable as Hull March 1923, mother’s maiden name Mears. Their own parents remain unattached.",
+    "Tracey Jane Smith’s family birth date is 24 October 1966. Her Holderness December 1966 birth, mother’s maiden name Dobbs, is Probable. The family confirms her parents as Helen Dobbs and Arthur E Smith, and names her father in full as Arthur Edmund Smith. Indexes record Arthur E Smith, born Hull March 1923, mother’s maiden name Mears, and Helen Dobbs, married at North Hull in March 1948. A birth certificate would still confirm the index attachments. Their own parents remain unattached.",
+    "Otto Arthur Tong’s birth in Chelsea in the past month is family information only. The exact day was not given, and a 2026 birth is not yet in FreeBMD. No marriage of Harry James Tong and Alexandra Wink was supplied.",
     "Several generation-7+ maiden names are still unknown: Jane Calvert (b. about 1852), Mary Cook (b. about 1813), Lydia Lundie, Susanna Gardam senior, Martha Kitching, Mary Luckup (b. about 1800), and Ann Pickard’s parents.",
     "William Suddaby’s father is not named in alan_tong.GED; only his mother Sarah Suddaby (@I213@) is attached.",
     "Robert Hobson, Hannah Clark, Michaell Clarke and Hannah Brown sit beyond the ten-generation fan and are cited only in William Hopson’s notes.",

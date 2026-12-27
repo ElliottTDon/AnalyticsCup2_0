@@ -1,6 +1,6 @@
 const F = window.FAMILY;
 const people = F.people;
-const ROOTS = ["elliott", "harry"];
+const ROOTS = ["elliott", "harry", "otto"];
 
 function readHomeId() {
   const fromUrl = new URLSearchParams(location.search).get("root");
@@ -32,11 +32,94 @@ const sourceList = Object.values(F.sources);
 
 function person(id) { return people[id]; }
 function homeId() { return state.homeId; }
+function siblingsOf(id) {
+  const p = person(id);
+  if (!p) return [];
+  const set = new Set(p.siblings || []);
+  [p.father, p.mother].forEach((pid) => {
+    const parent = pid && person(pid);
+    (parent && parent.children || []).forEach((cid) => { if (cid !== id) set.add(cid); });
+  });
+  return [...set];
+}
+function ancestorMap(rootId) {
+  const map = new Map();
+  const queue = [{ id: rootId, depth: 0, side: "" }];
+  const seen = new Set([rootId]);
+  while (queue.length) {
+    const cur = queue.shift();
+    const p = person(cur.id);
+    if (!p) continue;
+    [["father", p.father], ["mother", p.mother]].forEach(([role, pid]) => {
+      if (!pid || seen.has(pid) || !person(pid)) return;
+      seen.add(pid);
+      const side = cur.depth === 0 ? (role === "father" ? "Paternal" : "Maternal") : cur.side;
+      map.set(pid, { depth: cur.depth + 1, side });
+      queue.push({ id: pid, depth: cur.depth + 1, side });
+    });
+  }
+  return map;
+}
+function ancestorLabel(depth, sex, side) {
+  const noun = sex === "F" ? "grandmother" : "grandfather";
+  if (depth === 1) return sex === "F" ? "Mother" : "Father";
+  if (depth === 2) return `${side} ${noun}`;
+  if (depth === 3) return `${side} great-${noun}`;
+  const n = depth - 2;
+  const ord = n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`;
+  return `${ord} great-${noun}`;
+}
+function nearFamily(rootId) {
+  const root = person(rootId);
+  if (!root) return [];
+  const out = [];
+  const seen = new Set([rootId]);
+  const push = (id, linkTo) => {
+    if (!id || seen.has(id) || !person(id)) return;
+    seen.add(id);
+    out.push({ id, linkTo });
+  };
+  (root.spouses || []).forEach((id) => push(id, rootId));
+  (root.children || []).forEach((id) => push(id, rootId));
+  siblingsOf(rootId).forEach((sid) => {
+    push(sid, rootId);
+    const sib = person(sid);
+    (sib.spouses || []).forEach((id) => push(id, sid));
+    (sib.children || []).forEach((id) => push(id, sid));
+  });
+  return out;
+}
 function relationOf(p) {
   if (!p) return "";
-  if (p.id === state.homeId) return "You";
-  if (ROOTS.includes(p.id) && ROOTS.includes(state.homeId) && p.id !== state.homeId) return "Brother";
-  return p.relation || "";
+  const root = person(state.homeId);
+  if (!root) return p.relation || "";
+  if (p.id === root.id) return "You";
+  if ((root.children || []).includes(p.id)) return p.sex === "F" ? "Daughter" : "Son";
+  if ((root.spouses || []).includes(p.id)) return "Partner";
+  const sibs = siblingsOf(root.id);
+  if (sibs.includes(p.id)) return p.sex === "F" ? "Sister" : "Brother";
+  for (const sid of sibs) {
+    const sib = person(sid);
+    if (sib && (sib.children || []).includes(p.id)) return p.sex === "F" ? "Niece" : "Nephew";
+    if (sib && (sib.spouses || []).includes(p.id)) return p.sex === "F" ? "Sister-in-law" : "Brother-in-law";
+  }
+  const ancestors = ancestorMap(root.id);
+  if (ancestors.has(p.id)) {
+    const info = ancestors.get(p.id);
+    return ancestorLabel(info.depth, p.sex, info.side);
+  }
+  const father = root.father && person(root.father);
+  const mother = root.mother && person(root.mother);
+  if (father && siblingsOf(father.id).includes(p.id)) return p.sex === "F" ? "Paternal aunt" : "Paternal uncle";
+  if (mother && siblingsOf(mother.id).includes(p.id)) return p.sex === "F" ? "Maternal aunt" : "Maternal uncle";
+  for (const [pid, info] of ancestors) {
+    if (info.depth < 2 || !siblingsOf(pid).includes(p.id)) continue;
+    if (info.depth === 2) return p.sex === "F" ? "Great-aunt" : "Great-uncle";
+    const n = info.depth - 1;
+    const ord = n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`;
+    return p.sex === "F" ? `${ord} great-aunt` : `${ord} great-uncle`;
+  }
+  return state.homeId === "elliott" ? (p.relation || "") : "Relative";
 }
 function persistHomeId(id) {
   state.homeId = id;
@@ -57,6 +140,7 @@ function surnameColor(s) {
     Tong: "var(--tong)",
     Smith: "var(--smith)",
     Dobbs: "var(--dobbs)",
+    Wink: "var(--wink)",
     Calvert: "var(--calvert)",
     Cook: "var(--cook)",
     Friel: "var(--friel)",
@@ -133,7 +217,7 @@ function renderTree() {
 function fanMetrics(gens) {
   const rings = Math.max(1, gens - 1);
   const inner = gens >= 9 ? 88 : gens >= 7 ? 80 : gens >= 5 ? 80 : 108;
-  const maxR = gens >= 9 ? 720 : gens >= 7 ? 560 : gens >= 5 ? 470 : 420;
+  const maxR = gens >= 11 ? 760 : gens >= 9 ? 720 : gens >= 7 ? 560 : gens >= 5 ? 470 : 420;
   const ring = (maxR - inner) / rings;
   const pad = 72;
   const cx = maxR + pad;
@@ -146,7 +230,7 @@ function fanMetrics(gens) {
 function slotKey(g, i) { return g + ":" + i; }
 
 function fanMarkup() {
-  const gens = Math.min(Math.max(state.generations, 2), 10);
+  const gens = Math.min(Math.max(state.generations, 2), 11);
   const slots = ancestorSlots(homeId(), gens);
   const m = fanMetrics(gens);
   const byGI = new Map(slots.map((s) => [slotKey(s.gen, s.index), s]));
@@ -193,18 +277,22 @@ function fanMarkup() {
   });
 
   const home = person(homeId());
+  const near = nearFamily(home.id).map((item) => person(item.id)).filter(Boolean);
   const chipTop = (((m.cy - m.inner * 0.35) / m.vbH) * 100).toFixed(2);
   const displayW = Math.round(m.vbW * state.zoom);
   const displayH = Math.round(m.vbH * state.zoom);
   return `
     <div class="fan-wrap" id="fanWrap">
-      <div class="fan-inner" style="width:${displayW}px;height:${displayH}px;">
-        <svg class="fan-svg" viewBox="0 0 ${m.vbW.toFixed(0)} ${m.vbH.toFixed(0)}" width="${displayW}" height="${displayH}" preserveAspectRatio="xMidYMax meet">${paths}${labels}</svg>
-        <button class="person-chip" data-id="${home.id}" type="button" style="top:${chipTop}%;">
-          <div class="avatar">${home.initials}</div>
-          <strong>${home.name}</strong>
-          <span>${relationOf(home)}</span>
-        </button>
+      <div class="fan-inner" style="width:${displayW}px;">
+        <div class="fan-stage" style="width:${displayW}px;height:${displayH}px;">
+          <svg class="fan-svg" viewBox="0 0 ${m.vbW.toFixed(0)} ${m.vbH.toFixed(0)}" width="${displayW}" height="${displayH}" preserveAspectRatio="xMidYMax meet">${paths}${labels}</svg>
+          <button class="person-chip" data-id="${home.id}" type="button" style="top:${chipTop}%;">
+            <div class="avatar">${home.initials}</div>
+            <strong>${home.name}</strong>
+            <span>${relationOf(home)}</span>
+          </button>
+        </div>
+        ${near.length ? `<div class="family-branch">${near.map((p) => `<button class="family-chip" data-id="${p.id}" type="button"><strong>${p.short}</strong><span>${relationOf(p)}</span></button>`).join("")}</div>` : ""}
       </div>
     </div>`;
 }
@@ -290,7 +378,7 @@ function compactPositions(slots, gens) {
 }
 
 function pedigreeMarkup() {
-  const gens = Math.min(Math.max(state.generations, 2), 10);
+  const gens = Math.min(Math.max(state.generations, 2), 11);
   const slots = ancestorSlots(homeId(), gens);
   const { yMap, leafCount, visible, byGI } = compactPositions(slots, gens);
   const cards = [];
@@ -300,11 +388,18 @@ function pedigreeMarkup() {
   const cardH = 52;
   const rowH = 58;
   const top = 28;
-  const height = top + leafCount * rowH + 24;
+  const near = nearFamily(homeId());
+  const descW = near.length ? 188 : 0;
+  const originX = 20 + descW;
+  const rootY = top + yMap[slotKey(0, 0)] * rowH - cardH / 2;
+  const stackH = near.length * 58;
+  const stackTop = near.length ? Math.max(8, rootY + cardH / 2 - stackH / 2) : rootY;
+  const height = Math.max(top + leafCount * rowH + 24, stackTop + stackH + 24);
+  const cardPos = { [homeId()]: { x: originX, y: rootY } };
   slots.forEach((slot) => {
     const k = slotKey(slot.gen, slot.index);
     if (!visible.has(k)) return;
-    const x = 20 + slot.gen * colW;
+    const x = originX + slot.gen * colW;
     const y = top + yMap[k] * rowH - cardH / 2;
     const p = slot.id ? person(slot.id) : null;
     if (!p) {
@@ -316,19 +411,43 @@ function pedigreeMarkup() {
     if (slot.gen > 0) {
       const parent = byGI.get(slotKey(slot.gen - 1, Math.floor(slot.index / 2)));
       if (!parent || !visible.has(slotKey(parent.gen, parent.index))) return;
-      const px = 20 + parent.gen * colW + cardW;
+      const px = originX + parent.gen * colW + cardW;
       const py = top + yMap[slotKey(parent.gen, parent.index)] * rowH;
       const cy = y + cardH / 2;
       lines.push(`<path d="M${px} ${py} H${px + 8} V${cy} H${x}" fill="none" stroke="#cfc6b6"/>`);
     }
   });
-  const siblingId = homeId() === "harry" ? "elliott" : "harry";
-  const extras = [person(siblingId), person("richard"), person("stanley"), person("edna")].filter(Boolean);
+  if (near.length) {
+    near.forEach((item, i) => {
+      const p = person(item.id);
+      const y = stackTop + i * 58;
+      cardPos[item.id] = { x: 20, y };
+      const label = p.name.length > 22 ? p.short + " " + p.surname : p.name;
+      cards.push(`<g class="pedigree-card" role="button" tabindex="0" data-id="${p.id}" transform="translate(20 ${y})"><rect width="${cardW}" height="${cardH}" rx="8"></rect><text x="10" y="20">${label}</text><text class="sub" x="10" y="38">${relationOf(p)}</text></g>`);
+    });
+    near.forEach((item) => {
+      const from = cardPos[item.id];
+      const to = cardPos[item.linkTo];
+      if (!from || !to) return;
+      const y1 = from.y + cardH / 2;
+      const y2 = to.y + cardH / 2;
+      if (from.x === to.x) {
+        const x = from.x + cardW;
+        lines.push(`<path d="M${x} ${y1} H${x + 10} V${y2} H${x}" fill="none" stroke="#cfc6b6"/>`);
+      } else {
+        const x1 = from.x + cardW;
+        const x2 = to.x;
+        const mid = (x1 + x2) / 2;
+        lines.push(`<path d="M${x1} ${y1} H${mid} V${y2} H${x2}" fill="none" stroke="#cfc6b6"/>`);
+      }
+    });
+  }
+  const extras = [person("richard"), person("stanley"), person("edna")].filter(Boolean);
   const extraY = height + 18;
   extras.forEach((p, i) => {
     cards.push(`<g class="pedigree-card" role="button" tabindex="0" data-id="${p.id}" transform="translate(${20 + i * 176} ${extraY})"><rect width="168" height="46" rx="8"></rect><text x="10" y="18">${p.name}</text><text class="sub" x="10" y="34">${relationOf(p)}</text></g>`);
   });
-  const width = 20 + gens * colW + 24;
+  const width = originX + gens * colW + 24;
   const svgH = extraY + 64;
   return `
     <div class="pedigree-wrap">
@@ -561,7 +680,7 @@ const CONTEXT_TOWNS = [
   { name: "Cambridge", lat: 52.205, lon: 0.122 },
   { name: "Harrogate", lat: 53.992, lon: -1.542 }
 ];
-const DENSE_PLACES = new Set(["sculcoates", "drypool", "holderness", "hessle", "skirlaugh", "fitling", "keyingham", "patrington", "welwick", "easington", "aldbrough", "greatlimber", "keelby", "immingham", "southyorkshire"]);
+const DENSE_PLACES = new Set(["sculcoates", "drypool", "holderness", "hessle", "skirlaugh", "fitling", "keyingham", "patrington", "welwick", "easington", "aldbrough", "greatlimber", "keelby", "immingham", "southyorkshire", "chelsea"]);
 const LABEL_DIRS = [
   [10, 4], [-10, 4], [10, -12], [-10, -12],
   [0, 16], [0, -14], [16, 0], [-16, 0],
@@ -752,7 +871,7 @@ function mapMarkup() {
   const places = Object.values(F.places).map((pl) => {
     const { x, y } = project(pl.lat, pl.lon);
     return { ...pl, x, y, count: placeEvents(pl.id).length };
-  });
+  }).filter((pl) => pl.id !== "chelsea" || view.k >= 2.05);
   const inv = (1 / view.k).toFixed(4);
   return `
     <div class="map-wrap">
@@ -769,7 +888,7 @@ function mapMarkup() {
           ${places.map((c) => {
             const lab = labels.find((l) => l.kind === "place" && l.id === c.id);
             const r = 8 + Math.min(c.count, 8);
-            return `<g class="cluster" data-place="${c.id}" transform="translate(${c.x} ${c.y}) scale(${inv})"><circle r="${r}"></circle><text class="cluster-count" y="4">${c.count}</text>${lab ? `<text class="place-name" x="${lab.dx}" y="${lab.dy}" text-anchor="${lab.anchor}">${lab.name}</text>` : ""}</g>`;
+            return `<g class="cluster" data-place="${c.id}" role="button" tabindex="0" transform="translate(${c.x} ${c.y}) scale(${inv})"><circle r="${r}"></circle><text class="cluster-count" y="4">${c.count}</text>${lab ? `<text class="place-name" x="${lab.dx}" y="${lab.dy}" text-anchor="${lab.anchor}">${lab.name}</text>` : ""}</g>`;
           }).join("")}
         </g>
       </svg>
@@ -834,6 +953,21 @@ function renderPlaces(keepView) {
   bindMap();
 }
 
+function placeNear(clientX, clientY) {
+  const hits = [...document.querySelectorAll(".map-wrap [data-place]")].map((el) => {
+    const box = el.querySelector("circle").getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    return {
+      id: el.dataset.place,
+      dist: Math.hypot(clientX - cx, clientY - cy),
+      radius: Math.max(box.width, box.height) / 2
+    };
+  }).filter((hit) => hit.dist <= hit.radius + 4);
+  hits.sort((a, b) => a.dist - b.dist);
+  return hits[0] ? hits[0].id : null;
+}
+
 function bindMap() {
   const wrap = document.querySelector(".map-wrap");
   const svg = document.querySelector(".map-svg");
@@ -842,13 +976,20 @@ function bindMap() {
   let moved = false;
   let lastX = 0;
   let lastY = 0;
+  let pressedPlace = null;
   wrap.querySelectorAll("[data-place]").forEach((el) => {
     el.onclick = (ev) => {
       if (moved) {
         ev.preventDefault();
         return;
       }
-      openPlace(el.dataset.place);
+      openPlace(placeNear(ev.clientX, ev.clientY) || el.dataset.place);
+    };
+    el.onkeydown = (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openPlace(el.dataset.place);
+      }
     };
   });
   $("mapZoomIn").onclick = () => {
@@ -869,6 +1010,8 @@ function bindMap() {
   }, { passive: false });
   wrap.addEventListener("pointerdown", (ev) => {
     if (ev.target.closest("button")) return;
+    const cluster = ev.target.closest("[data-place]");
+    pressedPlace = cluster ? cluster.dataset.place : null;
     dragging = true;
     moved = false;
     lastX = ev.clientX;
@@ -896,6 +1039,11 @@ function bindMap() {
     dragging = false;
     wrap.classList.remove("dragging");
     if (moved) renderPlaces(true);
+    else {
+      const id = placeNear(lastX, lastY) || pressedPlace;
+      if (id) openPlace(id);
+    }
+    pressedPlace = null;
   };
   wrap.addEventListener("pointerup", endDrag);
   wrap.addEventListener("pointercancel", endDrag);
@@ -955,11 +1103,11 @@ function renderSummary() {
 
         <div class="kicker">Smith · Chapter 6 · Keyingham and Hull</div>
         <h2>Tracey Jane Smith</h2>
-        <p>Tracey Jane Smith was born on 24 October 1966. Her parents, Arthur Smith and Helen Smith, lived in Keyingham.${n("family-tracey")} The only Yorkshire Tracey Jane Smith birth in 1966 is Holderness, December quarter, mother’s maiden name Dobbs, volume 2A page 90.${n("freebmd-tracey-birth-1966")} That Monday falls in the December quarter, so the family date is consistent with the index, which does not give the day. The birth is Probable. Doncaster 1967 and 1969 are excluded by the birth year.${n("freebmd-tracey-leads")} On 3 September 1988 she married Graeme B Tong in Hull; the GRO index records both parties in September 1988, volume 7 page 792.${n("freebmd-marriage-1988")} Her parents are attached as Probable: Arthur E Smith and Helen Dobbs, married at St Michael and All Angels, North Hull, in March 1948.${n("ybmd-smith-dobbs-1948")} Holderness Smith births with mother’s maiden name Dobbs then run from 1949 to 1966.${n("freebmd-smith-dobbs-holderness")} Helen Dobbs’s birth is Probable as Sculcoates March 1929, mother’s maiden name Townend; the other Hull Helen Dobbs, born 1923, married George Griffin in 1941.${n("freebmd-helen-dobbs-births")}${n("ybmd-helen-dobbs-marriages")}${n("freebmd-griffin-dobbs")} Arthur E Smith’s birth is Probable as Hull March 1923, mother’s maiden name Mears.${n("freebmd-arthur-e-smith-birth")} Their own parents are not attached.</p>
+        <p>Tracey Jane Smith was born on 24 October 1966. The family confirms her parents as Helen Dobbs and Arthur E Smith, and names her father in full as Arthur Edmund Smith.${n("family-tracey")} The only Yorkshire Tracey Jane Smith birth in 1966 is Holderness, December quarter, mother’s maiden name Dobbs, volume 2A page 90.${n("freebmd-tracey-birth-1966")} That Monday falls in the December quarter, so the family date is consistent with the index, which does not give the day. The birth is Probable. Doncaster 1967 and 1969 are excluded by the birth year.${n("freebmd-tracey-leads")} On 3 September 1988 she married Graeme B Tong in Hull; the GRO index records both parties in September 1988, volume 7 page 792.${n("freebmd-marriage-1988")} Indexes shorten middle names, so Arthur Edmund Smith appears as Arthur E Smith. The Probable index father is Arthur E Smith, who married Helen Dobbs at St Michael and All Angels, North Hull, in March 1948.${n("ybmd-smith-dobbs-1948")} Holderness Smith births with mother’s maiden name Dobbs then run from 1949 to 1966.${n("freebmd-smith-dobbs-holderness")} Helen Dobbs’s birth is Probable as Sculcoates March 1929, mother’s maiden name Townend; the other Hull Helen Dobbs, born 1923, married George Griffin in 1941.${n("freebmd-helen-dobbs-births")}${n("ybmd-helen-dobbs-marriages")}${n("freebmd-griffin-dobbs")} Arthur E Smith’s birth is Probable as Hull March 1923, mother’s maiden name Mears.${n("freebmd-arthur-e-smith-birth")} Their own parents are not attached.</p>
 
         <div class="kicker">Tong · Chapter 7 · Leeds and London</div>
         <h2>Two brothers leave Yorkshire</h2>
-        <p>Harry studied mathematics at Leeds, founded Leeds Community Consulting, and later worked in London.${n("linkedin-harry")} Elliott followed to Leeds for Mathematics with Finance, graduated in 2019, and moved through EY and Accenture to JPMorganChase.${n("leeds-grad")} He had already spent eight years running for Doncaster Athletics Club, and in 2023 he ran the London Marathon.${n("marathon")}</p>
+        <p>Harry James Tong studied mathematics at Leeds, founded Leeds Community Consulting, and later worked in London.${n("linkedin-harry")} Elliott followed to Leeds for Mathematics with Finance, graduated in 2019, and moved through EY and Accenture to JPMorganChase.${n("leeds-grad")} He had already spent eight years running for Doncaster Athletics Club, and in 2023 he ran the London Marathon.${n("marathon")} Family information records that in the past month Harry James Tong and Alexandra Wink had a son, Otto Arthur Tong, in Chelsea.${n("family-otto")}</p>
 
         <h3>What is still missing</h3>
         ${F.researchGaps.map((g) => `<p>${g}</p>`).join("")}
