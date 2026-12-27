@@ -16,6 +16,6 @@ Then visit http://localhost:8765
 
 The fan and pedigree default to 10 generations. Empty outer wedges are merged so the chart is not a raw 512-slot grid. The pedigree packs occupied leaves instead of using `2^9` row height. The tree root can be switched between Elliott Tong and Harry Tong; both share the same parents, so the ancestral fan stays the same while the centre person and brother labels change. The choice is kept in the `root` query string (`?root=harry`).
 
-Lines that reach generation 10 from Elliott are the Tong, Suddaby and Hobson ancestors through James Bernard Tong → George David Tong → Suddaby Tong → David Tong of Welwick → David Tong of Great Limber: William Tong and Ann Smith of Immingham, Sarah Suddaby of Welwick, and William Hopson and Mary Homshaw of Easington. Cook, Jackson and Calvert lines are shorter. Tracey J Smith’s parents are not attached.
+Lines that reach generation 10 from Elliott are the Tong, Suddaby and Hobson ancestors through James Bernard Tong → George David Tong → Suddaby Tong → David Tong of Welwick → David Tong of Great Limber: William Tong and Ann Smith of Immingham, Sarah Suddaby of Welwick, and William Hopson and Mary Homshaw of Easington. Cook, Jackson and Calvert lines are shorter. Tracey Jane Smith was born on 24 October 1966. Her parents, Arthur E Smith and Helen Dobbs, are attached as Probable.
 
 Street addresses of living people are omitted. Passport, bank and medical files are not used.

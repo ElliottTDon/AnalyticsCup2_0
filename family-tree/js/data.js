@@ -232,10 +232,10 @@ window.FAMILY = {
         },
         {
           "year": 1988,
-          "date": "Mar quarter 1988",
+          "date": "3 Sep 1988",
           "place": "hull",
           "title": "Marriage",
-          "detail": "FreeBMD: Graeme B Tong married Smith; Tracey J Smith married Tong; Hull, volume 7 page 792.",
+          "detail": "Family date: 3 September 1988. FreeBMD: Graeme B. Tong married Smith; Tracey J. Smith married Tong; Hull, volume 7 page 792, registration month 09.88.",
           "source": "freebmd-marriage-1988"
         },
         {
@@ -253,7 +253,7 @@ window.FAMILY = {
         "electoral"
       ],
       "notes": "Father of Elliott is inferred from the long-running shared household and ages. The Hull birth and marriage indexes match the rare combination Graeme B Tong. Only one Graeme B Tong birth was returned for 1940–1990.",
-      "story": "Graeme B Tong’s birth was registered in Hull in the September quarter of 1963. The index gives his mother’s maiden name as Calvert. In the March quarter of 1988 he married Tracey J Smith in Hull. From 2002 to 2026 the electoral roll lists him in Doncaster with Tracey J Tong, Harry J Tong and Elliott J Tong.",
+      "story": "Graeme B Tong’s birth was registered in Hull in the September quarter of 1963. The index gives his mother’s maiden name as Calvert. He married Tracey Jane Smith in Hull on 3 September 1988; the GRO index records the marriage in September 1988. From 2002 to 2026 the electoral roll lists him in Doncaster with Tracey J Tong, Harry J Tong and Elliott J Tong.",
       "birthPlace": "hull",
       "birth": "Sep quarter 1963",
       "birthYear": 1963,
@@ -282,11 +282,27 @@ window.FAMILY = {
       "siblings": [],
       "events": [
         {
+          "year": 1966,
+          "date": "24 Oct 1966",
+          "place": "holderness",
+          "title": "Birth",
+          "detail": "Family: born 24 October 1966 as Tracey Jane Smith. That Monday falls in the December quarter. Probable GRO birth: December quarter 1966, mother’s maiden name Dobbs, Holderness, volume 2A page 90. The index does not give the day. Parents attached as the Probable couple Arthur E Smith and Helen Dobbs.",
+          "source": "freebmd-tracey-birth-1966"
+        },
+        {
+          "year": 1966,
+          "date": "Family",
+          "place": "keyingham",
+          "title": "Keyingham",
+          "detail": "Family: Arthur Smith and Helen Smith lived in Keyingham. Street address omitted.",
+          "source": "family-tracey"
+        },
+        {
           "year": 1988,
-          "date": "Mar quarter 1988",
+          "date": "3 Sep 1988",
           "place": "hull",
           "title": "Marriage",
-          "detail": "FreeBMD: Tracey J Smith married Tong, Hull, volume 7 page 792, same page as Graeme B Tong.",
+          "detail": "Family date: 3 September 1988. FreeBMD: Tracey J. Smith married Tong, Hull, volume 7 page 792, registration month 09.88, same page as Graeme B. Tong.",
           "source": "freebmd-marriage-1988"
         },
         {
@@ -299,22 +315,154 @@ window.FAMILY = {
         }
       ],
       "sources": [
+        "family-tracey",
+        "freebmd-tracey-birth-1966",
         "freebmd-marriage-1988",
+        "ybmd-smith-dobbs-1948",
+        "freebmd-smith-dobbs-holderness",
+        "freebmd-helen-dobbs-births",
+        "ybmd-helen-dobbs-marriages",
+        "freebmd-griffin-dobbs",
+        "freebmd-arthur-e-smith-birth",
+        "ybmd-smith-mears-1919",
+        "ybmd-dobbs-townend-1923",
         "electoral",
         "freebmd-tracey-leads"
       ],
-      "notes": "Maiden name Smith comes from the 1988 Hull marriage index, where Tracey J Smith and Graeme B Tong share volume 7 page 792. Three Yorkshire births of Tracey Jane Smith remain leads only: Holderness 1966, mother’s maiden name Dobbs; Doncaster 1967, mother’s maiden name Gibbs; and Doncaster 1969, mother’s maiden name Priestland. None is attached. Parents remain untraced.",
-      "story": "Tracey J Tong, née Smith, married Graeme B Tong in Hull in the March quarter of 1988. The Doncaster electoral roll lists Tracey J Tong with Graeme, Harry and Elliott from 2002 to 2026.",
-      "birthPlace": null,
-      "birth": null,
-      "birthYear": null,
+      "notes": "Family: full name Tracey Jane Smith, born 24 October 1966, parents Arthur Smith and Helen Smith, who lived in Keyingham. Maiden name Smith is also on the 1988 Hull marriage index. The only England and Wales Tracey Jane Smith birth in 1966 in Yorkshire is Holderness December quarter, mother’s maiden name Dobbs, 2A/90; that birth is Probable. 24 October 1966 was a Monday in that quarter, so the family date is consistent with the index, which does not give the day. Doncaster 1967 Gibbs and Doncaster 1969 Priestland are excluded by the 1966 birth year. Parents are attached as Probable: Arthur E Smith and Helen Dobbs, married at St Michael and All Angels, North Hull, in March quarter 1948 (Hull 2a/478; Yorkshire BMD HX/2/8), the only Smith–Dobbs marriage in Hull or Holderness in 1940–1966. Holderness Smith births with mother’s maiden name Dobbs then run from 1949 to Tracey Jane in 1966. A certificate naming Arthur Smith and Helen, formerly Dobbs, would still confirm the attachment. Helen Dobbs’s birth is Probable: Sculcoates March quarter 1929, mother’s maiden name Townend, 9d/343. The only other Helen Dobbs birth in England and Wales in 1918–1932 is Hull June quarter 1923, mother’s maiden name Bainton; that Helen married George Griffin at Hull Register Office in September 1941, and Hull Griffin births with mother’s maiden name Dobbs continue to March 1949, after the 1948 Smith marriage. Arthur E Smith’s own birth is Probable: Hull March quarter 1923, mother’s maiden name Mears, 9d/547. Candidate grandparents, not attached: Edward Smith and Minnie Mears, married at St Mary and St Peter, Hull, in 1919; James Dobbs and Alice Townend, married at St Paul, Hull, in 1923.",
+      "story": "Tracey Jane Tong, née Smith, was born on 24 October 1966. Her parents, Arthur Smith and Helen Smith, lived in Keyingham. She married Graeme B Tong in Hull on 3 September 1988. The Doncaster electoral roll lists Tracey J Tong with Graeme, Harry and Elliott from 2002 to 2026.",
+      "birthPlace": "holderness",
+      "birth": "24 Oct 1966",
+      "birthYear": 1966,
       "id": "tracey",
-      "name": "Tracey J Tong",
+      "name": "Tracey Jane Tong",
       "short": "Tracey",
       "initials": "TT",
       "sex": "F",
       "relation": "Mother",
       "surname": "Smith",
+      "father": "arthur_smith",
+      "mother": "helen_smith"
+    },
+    "arthur_smith": {
+      "death": null,
+      "deathYear": null,
+      "living": true,
+      "maiden": null,
+      "spouses": [
+        "helen_smith"
+      ],
+      "children": [
+        "tracey"
+      ],
+      "siblings": [],
+      "events": [
+        {
+          "year": 1923,
+          "date": "Mar quarter 1923",
+          "place": "hull",
+          "title": "Birth registered",
+          "detail": "Probable birth: FreeBMD Smith, Arthur E., mother’s maiden name Mears, Hull, volume 9d page 547. Yorkshire BMD: Arthur E Smith, 1923, Myton, MYT/77a/424.",
+          "source": "freebmd-arthur-e-smith-birth"
+        },
+        {
+          "year": 1948,
+          "date": "Mar quarter 1948",
+          "place": "hull",
+          "title": "Marriage",
+          "detail": "Probable marriage: Arthur E Smith married Helen Dobbs at St Michael and All Angels, North Hull. FreeBMD Hull 2a/478; Yorkshire BMD HX/2/8.",
+          "source": "ybmd-smith-dobbs-1948"
+        },
+        {
+          "year": 1966,
+          "date": "Family",
+          "place": "keyingham",
+          "title": "Keyingham",
+          "detail": "Family: Arthur Smith and Helen Smith lived in Keyingham. Street address omitted.",
+          "source": "family-tracey"
+        }
+      ],
+      "sources": [
+        "family-tracey",
+        "freebmd-arthur-e-smith-birth",
+        "ybmd-smith-dobbs-1948",
+        "ybmd-smith-mears-1919",
+        "freebmd-smith-dobbs-holderness"
+      ],
+      "notes": "Attached as Tracey Jane Smith’s father on Probable evidence: family names Arthur Smith; the 1948 Hull marriage of Arthur E Smith and Helen Dobbs is the only Smith–Dobbs marriage in Hull or Holderness in 1940–1966; Holderness Smith births with mother’s maiden name Dobbs then run to Tracey Jane in December 1966. Birth identified as Hull March quarter 1923, mother’s maiden name Mears. Candidate parents Edward Smith and Minnie Mears, married Hull 1919, are not attached. Sibling births with mother’s maiden name Mears, and Holderness Smith–Dobbs births before 1966, are leads only. No matching death was found in FreeBMD through 1996.",
+      "story": "Arthur E Smith’s birth was registered in Hull in the March quarter of 1923, mother’s maiden name Mears. He married Helen Dobbs at St Michael and All Angels, North Hull, in March quarter 1948. Family information places Arthur Smith and Helen Smith in Keyingham.",
+      "birthPlace": "hull",
+      "birth": "Mar quarter 1923",
+      "birthYear": 1923,
+      "id": "arthur_smith",
+      "name": "Arthur E Smith",
+      "short": "Arthur",
+      "initials": "AS",
+      "sex": "M",
+      "relation": "Maternal grandfather",
+      "surname": "Smith",
+      "father": null,
+      "mother": null
+    },
+    "helen_smith": {
+      "death": null,
+      "deathYear": null,
+      "living": true,
+      "maiden": "Dobbs",
+      "spouses": [
+        "arthur_smith"
+      ],
+      "children": [
+        "tracey"
+      ],
+      "siblings": [],
+      "events": [
+        {
+          "year": 1929,
+          "date": "Mar quarter 1929",
+          "place": "sculcoates",
+          "title": "Birth registered",
+          "detail": "Probable birth: FreeBMD Dobbs, Helen, mother’s maiden name Townend, Sculcoates, volume 9d page 343. Yorkshire BMD: East Sculcoates EAS/103/122. The Hull June 1923 Helen Dobbs, mother’s maiden name Bainton, married George Griffin in 1941.",
+          "source": "freebmd-helen-dobbs-births"
+        },
+        {
+          "year": 1948,
+          "date": "Mar quarter 1948",
+          "place": "hull",
+          "title": "Marriage",
+          "detail": "Probable marriage: Helen Dobbs married Arthur E Smith at St Michael and All Angels, North Hull. FreeBMD Hull 2a/478; Yorkshire BMD HX/2/8.",
+          "source": "ybmd-helen-dobbs-marriages"
+        },
+        {
+          "year": 1966,
+          "date": "Family",
+          "place": "keyingham",
+          "title": "Keyingham",
+          "detail": "Family: Arthur Smith and Helen Smith lived in Keyingham. Street address omitted.",
+          "source": "family-tracey"
+        }
+      ],
+      "sources": [
+        "family-tracey",
+        "freebmd-helen-dobbs-births",
+        "ybmd-helen-dobbs-marriages",
+        "freebmd-griffin-dobbs",
+        "ybmd-smith-dobbs-1948",
+        "ybmd-dobbs-townend-1923",
+        "freebmd-smith-dobbs-holderness"
+      ],
+      "notes": "Attached as Tracey Jane Smith’s mother on Probable evidence: family names Helen Smith; Helen Dobbs married Arthur E Smith in Hull in March 1948; Tracey’s Probable Holderness birth gives mother’s maiden name Dobbs. Birth identified as Sculcoates March quarter 1929, mother’s maiden name Townend. The other Helen Dobbs, Hull June 1923, mother’s maiden name Bainton, married George Griffin in 1941 and is excluded. Candidate parents James Dobbs and Alice Townend, married Hull 1923, are not attached. Dobbs births with mother’s maiden name Townend are leads only. No matching death was found in FreeBMD through 1996.",
+      "story": "Helen Smith, née Dobbs, was registered in Sculcoates in the March quarter of 1929, mother’s maiden name Townend. She married Arthur E Smith at St Michael and All Angels, North Hull, in March quarter 1948. Family information places Helen Smith and Arthur Smith in Keyingham.",
+      "birthPlace": "sculcoates",
+      "birth": "Mar quarter 1929",
+      "birthYear": 1929,
+      "id": "helen_smith",
+      "name": "Helen Smith",
+      "short": "Helen",
+      "initials": "HS",
+      "sex": "F",
+      "relation": "Maternal grandmother",
+      "surname": "Dobbs",
       "father": null,
       "mother": null
     },
@@ -472,10 +620,10 @@ window.FAMILY = {
         },
         {
           "year": 1990,
-          "date": "Mar quarter 1990",
+          "date": "Jan 1990",
           "place": "hull",
           "title": "Marriage",
-          "detail": "FreeBMD: Richard J Tong married Friel; Agnes M Friel married Tong; Hull, volume 7 page 255.",
+          "detail": "FreeBMD: Richard J. Tong married Friel; Agnes M Friel married Tong; Hull, volume 7 page 255, registration month 01.90.",
           "source": "freebmd-richard-marriage"
         },
         {
@@ -494,7 +642,7 @@ window.FAMILY = {
         "electoral-richard"
       ],
       "notes": "Placement as Graeme’s brother is inferred from the shared rare surname, mother’s maiden name Calvert, and Hull-area registration five years after Graeme. The later Hull household of Richard J Tong, Agnes M Tong and Aaron Tong matches the 1990 marriage and birth indexes.",
-      "story": "Richard James Tong’s birth was registered in Holderness in the June quarter of 1968. The index gives the mother’s maiden name as Calvert, the same maiden name recorded for Graeme B Tong. In 1990 a Richard J Tong married Agnes M Friel in Hull, and Aaron Tong was registered there with mother’s maiden name Friel.",
+      "story": "Richard James Tong’s birth was registered in Holderness in the June quarter of 1968. The index gives the mother’s maiden name as Calvert, the same maiden name recorded for Graeme B Tong. In January 1990 a Richard J Tong married Agnes M Friel in Hull, and Aaron Tong was registered there in September 1990 with mother’s maiden name Friel.",
       "birthPlace": "holderness",
       "birth": "Jun quarter 1968",
       "birthYear": 1968,
@@ -523,10 +671,10 @@ window.FAMILY = {
       "events": [
         {
           "year": 1990,
-          "date": "Mar quarter 1990",
+          "date": "Jan 1990",
           "place": "hull",
           "title": "Marriage",
-          "detail": "FreeBMD: Agnes M Friel married Tong, Hull, volume 7 page 255.",
+          "detail": "FreeBMD: Agnes M Friel married Tong, Hull, volume 7 page 255, registration month 01.90.",
           "source": "freebmd-richard-marriage"
         },
         {
@@ -544,7 +692,7 @@ window.FAMILY = {
         "freebmd-aaron-birth"
       ],
       "notes": "Linked to this family through the 1990 Hull marriage index and the shared household with Richard J Tong. Maiden name Friel is also the mother’s maiden name on Aaron Tong’s 1990 Hull birth index.",
-      "story": "Agnes M Friel married Richard J Tong in Hull in the March quarter of 1990. The electoral roll later lists Agnes M Tong with Richard J Tong, and with Aaron Tong.",
+      "story": "Agnes M Friel married Richard J Tong in Hull in January 1990. The electoral roll later lists Agnes M Tong with Richard J Tong, and with Aaron Tong.",
       "birthPlace": "hull",
       "birth": null,
       "birthYear": null,
@@ -567,10 +715,10 @@ window.FAMILY = {
       "events": [
         {
           "year": 1990,
-          "date": "Mar quarter 1990",
+          "date": "Sep 1990",
           "place": "hull",
           "title": "Birth registered",
-          "detail": "FreeBMD: Tong, Aaron, mother’s maiden name Friel, Hull, volume 7 page 1382.",
+          "detail": "FreeBMD: Tong, Aaron, mother’s maiden name Friel, Hull, volume 7 page 1382, registration month 09.90.",
           "source": "freebmd-aaron-birth"
         },
         {
@@ -587,9 +735,9 @@ window.FAMILY = {
         "electoral-richard"
       ],
       "notes": "Parentage is inferred from the matching Hull registration, mother’s maiden name Friel, and the later shared household. A different Aaron Thomas Tong was registered in Stevenage in 1989 and is excluded.",
-      "story": "Aaron Tong’s birth was registered in Hull in the March quarter of 1990. The index gives the mother’s maiden name as Friel. He later appears on the Hull electoral roll with Richard J Tong and Agnes M Tong.",
+      "story": "Aaron Tong’s birth was registered in Hull in September 1990. The index gives the mother’s maiden name as Friel. He later appears on the Hull electoral roll with Richard J Tong and Agnes M Tong.",
       "birthPlace": "hull",
-      "birth": "Mar quarter 1990",
+      "birth": "Sep 1990",
       "birthYear": 1990,
       "id": "aaron",
       "name": "Aaron Tong",
@@ -3966,7 +4114,7 @@ window.FAMILY = {
       "region": "East Yorkshire",
       "lat": 53.71,
       "lon": -0.108,
-      "years": "1799–1862"
+      "years": "1799–1966"
     },
     "patrington": {
       "id": "patrington",
@@ -4322,9 +4470,9 @@ window.FAMILY = {
       "title": "Marriage index: Bernard Tong and Doreen Johnson, 1951"
     },
     "freebmd-marriage-1988": {
-      "url": "https://www.freebmd.org.uk/cgi/search.pl",
-      "transcription": "Marriages, March quarter 1988, Hull, volume 7, page 792\nTONG, GRAEME B     spouse SMITH\nSMITH, TRACEY J    spouse TONG",
-      "citation": "FreeBMD transcription of the GRO marriage index. The only Graeme B Tong marriage in 1980–1999.",
+      "url": "https://www.freebmd.org.uk/cgi/information.pl?r=283681641:8811",
+      "transcription": "Marriages 1988, Hull, volume 7, page 792, registration month 09.88\nTONG, GRAEME B.     spouse SMITH\nSMITH, TRACEY J.    spouse TONG\n\nFrom 1984 the GRO marriage index is annual. The FreeBMD Info page gives the month of registration. The earlier tree reading of March quarter 1988 came from a dummy quarter in the search listing and is withdrawn. Family date of the wedding: 3 September 1988.",
+      "citation": "FreeBMD transcription of the GRO marriage index, Info pages for both parties. The only Graeme B Tong marriage in 1980–1999. Family date 3 September 1988 agrees with registration month September 1988.",
       "people": [
         "graeme",
         "tracey"
@@ -4337,7 +4485,7 @@ window.FAMILY = {
     },
     "freebmd-richard-marriage": {
       "url": "https://www.freebmd.org.uk/cgi/search.pl",
-      "transcription": "Marriages, March quarter 1990, Hull, volume 7, page 255\nTONG, RICHARD J     spouse FRIEL\nFRIEL, AGNES M      spouse TONG",
+      "transcription": "Marriages 1990, Hull, volume 7, page 255, registration month 01.90\nTONG, RICHARD J.    spouse FRIEL\nFRIEL, AGNES M      spouse TONG",
       "citation": "FreeBMD transcription of the GRO marriage index.",
       "people": [
         "richard",
@@ -4351,7 +4499,7 @@ window.FAMILY = {
     },
     "freebmd-aaron-birth": {
       "url": "https://www.freebmd.org.uk/cgi/search.pl",
-      "transcription": "Births, March quarter 1990\nSurname: TONG\nForename: AARON\nMother’s maiden name: FRIEL\nDistrict: HULL\nVolume: 7    Page: 1382",
+      "transcription": "Births 1990, registration month 09.90\nSurname: TONG\nForename: AARON\nMother’s maiden name: FRIEL\nDistrict: HULL\nVolume: 7    Page: 1382",
       "citation": "FreeBMD transcription of the GRO birth index. A separate Aaron Thomas Tong, Stevenage 1989, is excluded.",
       "people": [
         "aaron",
@@ -4390,9 +4538,70 @@ window.FAMILY = {
       "id": "yorkshire-sheila-births",
       "title": "Yorkshire BMD: Sheila Calvert births, Hull"
     },
+    "family-tracey": {
+      "url": "",
+      "transcription": "Family facts supplied for this tree:\nTracey Jane Smith, born 24 October 1966.\nParents: Arthur Smith and Helen Smith.\nArthur and Helen lived in Keyingham.\nGraeme Tong and Tracey married on 3 September 1988.\nStreet addresses omitted.",
+      "citation": "Family information supplied during this research. Used as identity and date evidence, not as a substitute for certificates.",
+      "people": [
+        "tracey",
+        "graeme",
+        "arthur_smith",
+        "helen_smith"
+      ],
+      "place": "Keyingham / Hull",
+      "year": "1966 / 1988",
+      "kind": "Family information",
+      "id": "family-tracey",
+      "title": "Family: Tracey Jane Smith, Keyingham, and the 1988 wedding"
+    },
+    "freebmd-tracey-birth-1966": {
+      "url": "https://www.freebmd.org.uk/cgi/information.pl?r=235783922:6968",
+      "transcription": "Births, December quarter 1966\nSurname: SMITH\nForename: TRACEY JANE\nMother’s maiden name: DOBBS\nDistrict: HOLDERNESS\nVolume: 2A    Page: 90\n\nFamily date: 24 October 1966, a Monday in the December quarter. The GRO index does not give the day.\n\nFreeBMD search, Births, Tracey Jane Smith, 1966: 19 England and Wales entries. The only Yorkshire entry is this Holderness registration. Grade: Probable, not Attached.",
+      "citation": "FreeBMD transcription of the GRO birth index, Info page for the Holderness entry. Keyingham lay in the Holderness registration district. Family supplied the day.",
+      "people": [
+        "tracey",
+        "arthur_smith",
+        "helen_smith"
+      ],
+      "place": "Holderness",
+      "year": "1966",
+      "kind": "Civil registration index",
+      "id": "freebmd-tracey-birth-1966",
+      "title": "Birth index: Tracey Jane Smith, Holderness 1966"
+    },
+    "ybmd-smith-dobbs-1948": {
+      "url": "https://www.yorkshirebmd.org.uk/marriagesearch.php",
+      "transcription": "Yorkshire marriage indexes, 1948\nSMITH, Arthur E    spouse DOBBS, Helen    St Michaels and All Angels (North Hull)    HX/2/8\nDOBBS, Helen       spouse SMITH, Arthur E    same church and reference\n\nFreeBMD: March quarter 1948, Hull, volume 2a page 478\nSMITH, Arthur E    spouse DOBBS\nDOBBS, Helen       spouse SMITH\n\nThis is the only Smith–Dobbs marriage in Hull or Holderness, 1940–1966. Grade: Probable identification of Tracey’s parents, now attached on that grade.",
+      "citation": "Yorkshire BMD local marriage indexes and FreeBMD. Church: St Michael and All Angels, North Hull.",
+      "people": [
+        "tracey",
+        "arthur_smith",
+        "helen_smith"
+      ],
+      "place": "Hull",
+      "year": "1948",
+      "kind": "Local civil registration index",
+      "id": "ybmd-smith-dobbs-1948",
+      "title": "Marriage index: Arthur E Smith and Helen Dobbs, Hull 1948"
+    },
+    "freebmd-smith-dobbs-holderness": {
+      "url": "https://www.freebmd.org.uk/cgi/search.pl",
+      "transcription": "Holderness births, surname Smith, mother’s maiden name Dobbs, 1948–1970. Leads only; none is attached as a sibling.\n\nMar 1949  Christine A    Holderness  2a/118\nJun 1950  Sheila         Holderness  2a/118\nJun 1953  Margaret       Holderness  2a/120\nJun 1955  Janet          Holderness  2a/113\nDec 1957  Dorothy E      Holderness  2a/107\nSep 1960  Susan          Holderness  2a/128\nDec 1966  TRACEY JANE    HOLDERNESS  2A/90",
+      "citation": "FreeBMD. District Holderness, births, surname Smith, mother’s maiden name Dobbs.",
+      "people": [
+        "tracey",
+        "arthur_smith",
+        "helen_smith"
+      ],
+      "place": "Holderness",
+      "year": "1949–1966",
+      "kind": "Civil registration index",
+      "id": "freebmd-smith-dobbs-holderness",
+      "title": "Birth indexes: Holderness Smith births, mother’s maiden name Dobbs"
+    },
     "freebmd-tracey-leads": {
       "url": "https://www.freebmd.org.uk/cgi/search.pl",
-      "transcription": "Candidate births only. None is attached to Tracey J Tong.\n\nDec 1966  SMITH, TRACEY JANE, MMN DOBBS, HOLDERNESS, 2A/90\nJun 1967  SMITH, TRACEY JANE, MMN GIBBS, DONCASTER, 2B/671\nMar 1969  SMITH, TRACEY JANE, MMN PRIESTLAND, DONCASTER, 2B/816",
+      "transcription": "Earlier candidate births. Doncaster entries are excluded by the family birth year 1966.\n\nDec 1966  SMITH, TRACEY JANE, MMN DOBBS, HOLDERNESS, 2A/90  — Probable\nJun 1967  SMITH, TRACEY JANE, MMN GIBBS, DONCASTER, 2B/671  — excluded\nMar 1969  SMITH, TRACEY JANE, MMN PRIESTLAND, DONCASTER, 2B/816  — excluded",
       "citation": "FreeBMD transcription of the GRO birth index. Search: Births, surname Smith, given Tracey Jane, 1960–1972.",
       "people": [
         "tracey"
@@ -4402,6 +4611,90 @@ window.FAMILY = {
       "kind": "Civil registration index",
       "id": "freebmd-tracey-leads",
       "title": "Birth indexes: candidate Tracey Jane Smith births"
+    },
+    "freebmd-helen-dobbs-births": {
+      "url": "https://www.freebmd.org.uk/cgi/search.pl",
+      "transcription": "Births, Helen Dobbs, 1918–1932, exact given name. Two England and Wales entries only:\n\nJun 1923  Dobbs, Helen, MMN Bainton, Hull, 9d/514. Yorkshire BMD Myton MYT/78a/71.\nMar 1929  Dobbs, Helen, MMN Townend, Sculcoates, 9d/343. Yorkshire BMD East Sculcoates EAS/103/122.\n\nGrade: the 1929 birth is the Probable birth of the Helen Dobbs who married Arthur E Smith in 1948. The 1923 birth is excluded by her 1941 marriage to George Griffin.",
+      "citation": "FreeBMD transcription of the GRO birth index, with Yorkshire BMD local birth indexes.",
+      "people": [
+        "tracey",
+        "helen_smith"
+      ],
+      "place": "Hull",
+      "year": "1923 / 1929",
+      "kind": "Civil registration index",
+      "id": "freebmd-helen-dobbs-births",
+      "title": "Birth indexes: Helen Dobbs, Hull 1923 and Sculcoates 1929"
+    },
+    "ybmd-helen-dobbs-marriages": {
+      "url": "https://www.yorkshirebmd.org.uk/marriagesearch.php",
+      "transcription": "Yorkshire marriage indexes, Helen Dobbs, Hull and East Riding, 1940–1955. Two entries only:\n\n1941  DOBBS, Helen  spouse GRIFFIN, George  Hull Register Office  HRO/23/166\nFreeBMD: September quarter 1941, Hull, 9d/788.\n\n1948  DOBBS, Helen  spouse SMITH, Arthur E  St Michaels and All Angels (North Hull)  HX/2/8\nFreeBMD: March quarter 1948, Hull, 2a/478.\n\nA 1929 birth makes Helen aged 12 in 1941, so the Griffin marriage is the 1923 Helen. Grade: Probable identification of the 1948 bride as Helen Dobbs born 1929.",
+      "citation": "Yorkshire BMD local marriage indexes and FreeBMD.",
+      "people": [
+        "tracey",
+        "helen_smith"
+      ],
+      "place": "Hull",
+      "year": "1941 / 1948",
+      "kind": "Local civil registration index",
+      "id": "ybmd-helen-dobbs-marriages",
+      "title": "Marriage indexes: Helen Dobbs to Griffin 1941 and Smith 1948"
+    },
+    "freebmd-griffin-dobbs": {
+      "url": "https://www.freebmd.org.uk/cgi/search.pl",
+      "transcription": "Griffin–Dobbs marriages, 1935–1950:\nSep 1941  Griffin, George  spouse Dobbs  Hull  9d/788\nSep 1950  Griffin, Daniel E  spouse Dobbs  Gloucester C.  7b/1117\n\nHull births, Griffin, mother’s maiden name Dobbs:\nMar 1944  Maureen A  Hull  9d/215\nMar 1947  Barbara  Hull  2a/258\nMar 1949  William G  Hull  2a/191\n\nThe March 1949 Hull birth falls after Helen Dobbs married Arthur E Smith in March 1948, so the Griffin wife and the Smith wife are different women. Leads only; none is attached.",
+      "citation": "FreeBMD. Used to separate the two Hull Helen Dobbs marriages.",
+      "people": [
+        "tracey",
+        "helen_smith"
+      ],
+      "place": "Hull",
+      "year": "1941–1949",
+      "kind": "Civil registration index",
+      "id": "freebmd-griffin-dobbs",
+      "title": "Griffin births, mother’s maiden name Dobbs, Hull 1944–1949"
+    },
+    "freebmd-arthur-e-smith-birth": {
+      "url": "https://www.freebmd.org.uk/cgi/information.pl?r=149474577:6546",
+      "transcription": "Births, March quarter 1923\nSurname: Smith\nForename: Arthur E.\nMother’s maiden name: Mears\nDistrict: Hull\nVolume: 9d    Page: 547\nYorkshire BMD: SMITH, Arthur E, 1923, Myton, Hull, MYT/77a/424.\n\nHull Smith births, mother’s maiden name Mears, 1918–1935: Mar 1923 Arthur E; Jun 1924 Edward; Jun 1927 Hilda; Mar 1929 Kenneth. Leads only.\n\nGrade: Probable birth of the Arthur E Smith who married Helen Dobbs in 1948, now attached on that grade.",
+      "citation": "FreeBMD Info page and Yorkshire BMD. Hull district birth index.",
+      "people": [
+        "tracey",
+        "arthur_smith"
+      ],
+      "place": "Hull",
+      "year": "1923",
+      "kind": "Civil registration index",
+      "id": "freebmd-arthur-e-smith-birth",
+      "title": "Birth index: Arthur E Smith, Hull 1923, mother’s maiden name Mears"
+    },
+    "ybmd-smith-mears-1919": {
+      "url": "https://www.yorkshirebmd.org.uk/marriagesearch.php",
+      "transcription": "Yorkshire marriage indexes, 1919\nSMITH, Edward  spouse MEARS, Minnie  St Mary and St Peter, Hull  HMP/3/449\nMEARS, Minnie  spouse SMITH, Edward  same church and reference\n\nFreeBMD: September quarter 1919, Sculcoates, 9d/314.\n\nCandidate parents of Arthur E Smith, born Hull March 1923, mother’s maiden name Mears. Not attached.",
+      "citation": "Yorkshire BMD local marriage indexes and FreeBMD.",
+      "people": [
+        "tracey",
+        "arthur_smith"
+      ],
+      "place": "Hull",
+      "year": "1919",
+      "kind": "Local civil registration index",
+      "id": "ybmd-smith-mears-1919",
+      "title": "Marriage index: Edward Smith and Minnie Mears, Hull 1919"
+    },
+    "ybmd-dobbs-townend-1923": {
+      "url": "https://www.yorkshirebmd.org.uk/marriagesearch.php",
+      "transcription": "Yorkshire marriage indexes, 1923\nDOBBS, James  spouse TOWNEND, Alice  St Paul, Hull  JA/15/26\nTOWNEND, Alice  spouse DOBBS, James  same church and reference\n\nFreeBMD: June quarter 1923, Sculcoates, 9d/369.\n\nDobbs births, mother’s maiden name Townend, 1923–1944: Dec 1923 James; Sep 1925 Muriel; Dec 1926 Eileen; Mar 1929 Helen; Mar 1931 Ronald; Jun 1933 Stanley; Jun 1938 Jean; Sep 1941 Kenneth; Sep 1944 Esther M. Leads only.\n\nCandidate parents of Helen Dobbs, born Sculcoates March 1929. Not attached.",
+      "citation": "Yorkshire BMD local marriage indexes and FreeBMD.",
+      "people": [
+        "tracey",
+        "helen_smith"
+      ],
+      "place": "Hull",
+      "year": "1923",
+      "kind": "Local civil registration index",
+      "id": "ybmd-dobbs-townend-1923",
+      "title": "Marriage index: James Dobbs and Alice Townend, Hull 1923"
     },
     "yorkshire-bernard-1925": {
       "url": "https://www.yorkshirebmd.org.uk/birthsearch.php",
@@ -5390,7 +5683,7 @@ window.FAMILY = {
     "Bernard’s 1940 Holderness birth remains identified by elimination against the 1925 Sculcoates birth and the 1951 Hull marriage to Doreen Johnson. A certificate would confirm it.",
     "Sheila Calvert’s 1940 Hull birth (MMN Greenley, Paragon PAR/8/322) is now attached; the 1934 Howlett Sheila who married Cecil G Robinson in 1955 is excluded.",
     "James Bernard Tong’s parents George David Tong and Emily Lickiss, and Elsie May Cook’s parents Charles Herbert Cook and Amelia Jackson, are attached from the 1911 and 1921 census households.",
-    "Tracey J Smith’s birth and parents are not confirmed. Holderness 1966 (Dobbs), Doncaster 1967 (Gibbs) and Doncaster 1969 (Priestland) remain leads only.",
+    "Tracey Jane Smith’s family birth date is 24 October 1966. Her Holderness December 1966 birth, mother’s maiden name Dobbs, is Probable. Arthur E Smith and Helen Dobbs, married at North Hull in March 1948, are attached as her Probable parents; a birth certificate would still confirm that attachment. Helen Dobbs’s birth is Probable as Sculcoates March 1929, mother’s maiden name Townend; the Hull 1923 Helen married George Griffin in 1941. Arthur E Smith’s birth is Probable as Hull March 1923, mother’s maiden name Mears. Their own parents remain unattached.",
     "Several generation-7+ maiden names are still unknown: Jane Calvert (b. about 1852), Mary Cook (b. about 1813), Lydia Lundie, Susanna Gardam senior, Martha Kitching, Mary Luckup (b. about 1800), and Ann Pickard’s parents.",
     "William Suddaby’s father is not named in alan_tong.GED; only his mother Sarah Suddaby (@I213@) is attached.",
     "Robert Hobson, Hannah Clark, Michaell Clarke and Hannah Brown sit beyond the ten-generation fan and are cited only in William Hopson’s notes.",

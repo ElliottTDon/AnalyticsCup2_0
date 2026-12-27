@@ -55,6 +55,7 @@ function surnameColor(s) {
   const map = {
     Tong: "var(--tong)",
     Smith: "var(--smith)",
+    Dobbs: "var(--dobbs)",
     Calvert: "var(--calvert)",
     Cook: "var(--cook)",
     Friel: "var(--friel)",
@@ -634,9 +635,9 @@ function renderSummary() {
         <p>John Walter Calvert, registered Sculcoates June 1915 with mother’s maiden name Poulsom (DRY/113/106), married Vera Greenley at St Columba in 1940.${n("freebmd-jwc1915-birth")}${n("ybmd-calvert-greenley")} Vera was registered Sculcoates September 1916, mother’s maiden name Luckup (SOC/19/362).${n("freebmd-vera-birth")} His father John Walter Calvert senior, Hull June 1883 (MYT/139/448), married Maud Mary Poulsom in 1907; Maud was registered Sculcoates June 1883, daughter of Richard Poulsom and Mary Ann Lundie, who married at Beverley in 1873.${n("freebmd-jwc1883-birth")}${n("freebmd-calvert-poulsom")}${n("freebmd-poulsom-marriage")} The 1891 and 1901 Sculcoates censuses (collections 6598 and 7814) show a three-generation Calvert household headed by John, born about 1824.${n("census-1891")}</p>
         <p>Alfred Francis Greenley, Malton March 1877, married Florence Emma Luckup in Hull in 1904 (SJH/10/159).${n("freebmd-alfred-birth")}${n("ybmd-greenley-luckup")} His parents Richard Greenley and Ann Pickard married at Pickering in 1870; Richard’s parents Francis Greenley and Esther Kitching married at Malton in 1841, and Esther is in the 1841 Old Malton census (collection 8978) with John and Martha Kitching.${n("freebmd-greenley-pickard")}${n("freebmd-greenley-kitching")}${n("census-1841")} Florence’s father William Luckup married Ada Hall in Hull in 1878 (HRO/20/177); Ada’s birth is Hull March 1859 (MYT/41/264), and the 1871 Hull census lists her with Thomas Hall and Jane.${n("ybmd-luckup-hall")}${n("ybmd-ada-birth")}${n("census-1871")} Stabler Luckup and Hannah Craven married at Pocklington in 1857; Henry Lundie and Susanna Gardam married there in 1844.${n("freebmd-stabler-marriage")}${n("freebmd-lundie-gardam")}</p>
 
-        <div class="kicker">Smith · Chapter 6 · Still unknown</div>
-        <h2>Tracey J Smith</h2>
-        <p>In March quarter 1988 Graeme B Tong married Smith in Hull, and Tracey J Smith married Tong on the same page, volume 7 page 792.${n("freebmd-marriage-1988")} Her parents are not attached. Three Yorkshire births of Tracey Jane Smith remain leads only: Holderness 1966, mother’s maiden name Dobbs; Doncaster 1967, Gibbs; Doncaster 1969, Priestland.${n("freebmd-tracey-leads")}</p>
+        <div class="kicker">Smith · Chapter 6 · Keyingham and Hull</div>
+        <h2>Tracey Jane Smith</h2>
+        <p>Tracey Jane Smith was born on 24 October 1966. Her parents, Arthur Smith and Helen Smith, lived in Keyingham.${n("family-tracey")} The only Yorkshire Tracey Jane Smith birth in 1966 is Holderness, December quarter, mother’s maiden name Dobbs, volume 2A page 90.${n("freebmd-tracey-birth-1966")} That Monday falls in the December quarter, so the family date is consistent with the index, which does not give the day. The birth is Probable. Doncaster 1967 and 1969 are excluded by the birth year.${n("freebmd-tracey-leads")} On 3 September 1988 she married Graeme B Tong in Hull; the GRO index records both parties in September 1988, volume 7 page 792.${n("freebmd-marriage-1988")} Her parents are attached as Probable: Arthur E Smith and Helen Dobbs, married at St Michael and All Angels, North Hull, in March 1948.${n("ybmd-smith-dobbs-1948")} Holderness Smith births with mother’s maiden name Dobbs then run from 1949 to 1966.${n("freebmd-smith-dobbs-holderness")} Helen Dobbs’s birth is Probable as Sculcoates March 1929, mother’s maiden name Townend; the other Hull Helen Dobbs, born 1923, married George Griffin in 1941.${n("freebmd-helen-dobbs-births")}${n("ybmd-helen-dobbs-marriages")}${n("freebmd-griffin-dobbs")} Arthur E Smith’s birth is Probable as Hull March 1923, mother’s maiden name Mears.${n("freebmd-arthur-e-smith-birth")} Their own parents are not attached.</p>
 
         <div class="kicker">Tong · Chapter 7 · Leeds and London</div>
         <h2>Two brothers leave Yorkshire</h2>
