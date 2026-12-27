@@ -447,7 +447,7 @@ button { cursor: pointer; }
 
 @media (max-width: 640px) {
   .search { min-width: 0; }
-  .search kbd, .tree-controls select { display: none; }
+  .search kbd, #genSelect, #layoutSelect { display: none; }
   .masonry { columns: 2 140px; }
   .viewer { grid-template-columns: 1fr; }
   .viewer-side { display: none; }

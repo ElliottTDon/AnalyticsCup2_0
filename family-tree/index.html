@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/app.css?v=17" />
+  <link rel="stylesheet" href="css/app.css?v=18" />
 </head>
 <body>
   <div class="app" id="app">
@@ -42,6 +42,12 @@
 
     <div class="tree-controls" id="treeControls">
       <label>
+        <select id="rootSelect" aria-label="Tree root">
+          <option value="elliott" selected>Elliott Tong</option>
+          <option value="harry">Harry Tong</option>
+        </select>
+      </label>
+      <label>
         <select id="genSelect">
           <option value="10" selected>10 generations</option>
           <option value="9">9 generations</option>
@@ -74,7 +80,7 @@
     <div class="search-panel hidden" id="searchPanel"></div>
     <div class="toast hidden" id="toast"></div>
   </div>
-  <script src="js/data.js?v=17"></script>
-  <script src="js/app.js?v=17"></script>
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
 </body>
 </html>

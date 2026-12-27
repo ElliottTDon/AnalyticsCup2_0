@@ -1,5 +1,17 @@
 const F = window.FAMILY;
 const people = F.people;
+const ROOTS = ["elliott", "harry"];
+
+function readHomeId() {
+  const fromUrl = new URLSearchParams(location.search).get("root");
+  if (ROOTS.includes(fromUrl)) return fromUrl;
+  try {
+    const stored = localStorage.getItem("tong-root");
+    if (ROOTS.includes(stored)) return stored;
+  } catch (_) {}
+  return ROOTS.includes(F.homeId) ? F.homeId : "elliott";
+}
+
 const state = {
   tab: "tree",
   layout: "fan",
@@ -10,13 +22,29 @@ const state = {
   viewerIndex: 0,
   placeId: null,
   panX: 0,
-  panY: 0
+  panY: 0,
+  homeId: readHomeId()
 };
 
 const $ = (id) => document.getElementById(id);
 const sourceList = Object.values(F.sources);
 
 function person(id) { return people[id]; }
+function homeId() { return state.homeId; }
+function relationOf(p) {
+  if (!p) return "";
+  if (p.id === state.homeId) return "You";
+  if (ROOTS.includes(p.id) && ROOTS.includes(state.homeId) && p.id !== state.homeId) return "Brother";
+  return p.relation || "";
+}
+function persistHomeId(id) {
+  state.homeId = id;
+  try { localStorage.setItem("tong-root", id); } catch (_) {}
+  const url = new URL(location.href);
+  url.searchParams.set("root", id);
+  history.replaceState(null, "", url);
+  if ($("rootSelect")) $("rootSelect").value = id;
+}
 function dates(p) {
   if (!p) return "";
   if (p.birth && p.death) return `${p.birth} – ${p.death}`;
@@ -117,7 +145,7 @@ function slotKey(g, i) { return g + ":" + i; }
 
 function fanMarkup() {
   const gens = Math.min(Math.max(state.generations, 2), 10);
-  const slots = ancestorSlots(F.homeId, gens);
+  const slots = ancestorSlots(homeId(), gens);
   const m = fanMetrics(gens);
   const byGI = new Map(slots.map((s) => [slotKey(s.gen, s.index), s]));
   const drawn = new Set();
@@ -162,7 +190,7 @@ function fanMarkup() {
     if (p) labels += surnameLabel(p, slot, w, m);
   });
 
-  const home = person(F.homeId);
+  const home = person(homeId());
   const chipTop = (((m.cy - m.inner * 0.35) / m.vbH) * 100).toFixed(2);
   const displayW = Math.round(m.vbW * state.zoom);
   const displayH = Math.round(m.vbH * state.zoom);
@@ -173,7 +201,7 @@ function fanMarkup() {
         <button class="person-chip" data-id="${home.id}" type="button" style="top:${chipTop}%;">
           <div class="avatar">${home.initials}</div>
           <strong>${home.name}</strong>
-          <span>${home.relation}</span>
+          <span>${relationOf(home)}</span>
         </button>
       </div>
     </div>`;
@@ -261,7 +289,7 @@ function compactPositions(slots, gens) {
 
 function pedigreeMarkup() {
   const gens = Math.min(Math.max(state.generations, 2), 10);
-  const slots = ancestorSlots(F.homeId, gens);
+  const slots = ancestorSlots(homeId(), gens);
   const { yMap, leafCount, visible, byGI } = compactPositions(slots, gens);
   const cards = [];
   const lines = [];
@@ -292,10 +320,11 @@ function pedigreeMarkup() {
       lines.push(`<path d="M${px} ${py} H${px + 8} V${cy} H${x}" fill="none" stroke="#cfc6b6"/>`);
     }
   });
-  const extras = [person("harry"), person("richard"), person("stanley"), person("edna")].filter(Boolean);
+  const siblingId = homeId() === "harry" ? "elliott" : "harry";
+  const extras = [person(siblingId), person("richard"), person("stanley"), person("edna")].filter(Boolean);
   const extraY = height + 18;
   extras.forEach((p, i) => {
-    cards.push(`<g class="pedigree-card" role="button" tabindex="0" data-id="${p.id}" transform="translate(${20 + i * 176} ${extraY})"><rect width="168" height="46" rx="8"></rect><text x="10" y="18">${p.name}</text><text class="sub" x="10" y="34">${p.relation}</text></g>`);
+    cards.push(`<g class="pedigree-card" role="button" tabindex="0" data-id="${p.id}" transform="translate(${20 + i * 176} ${extraY})"><rect width="168" height="46" rx="8"></rect><text x="10" y="18">${p.name}</text><text class="sub" x="10" y="34">${relationOf(p)}</text></g>`);
   });
   const width = 20 + gens * colW + 24;
   const svgH = extraY + 64;
@@ -320,7 +349,7 @@ function bindTree() {
   });
   if (state.layout === "pedigree") {
     const wrap = $("view-tree").querySelector(".pedigree-wrap");
-    const homeCard = $("view-tree").querySelector(`.pedigree-card[data-id="${F.homeId}"]`);
+    const homeCard = $("view-tree").querySelector(`.pedigree-card[data-id="${homeId()}"]`);
     if (wrap && homeCard) {
       const wrapBox = wrap.getBoundingClientRect();
       const cardBox = homeCard.getBoundingClientRect();
@@ -379,7 +408,7 @@ function personDrawer(p, tab) {
       <h3>Life events</h3>
       ${(p.events || []).map((e) => `<div class="event" data-id="${p.id}"><div><div class="when">${e.date} · ${F.places[e.place]?.name || ""}</div><strong>${e.title}</strong><div class="meta">${e.detail}</div>${e.source && F.sources[e.source] ? `<div class="cite" data-artifact="${e.source}">Source: ${F.sources[e.source].title}</div>` : ""}</div></div>`).join("")}`;
   } else if (tab === "family") {
-    body = family.map((rel) => `<div class="family-link" data-id="${rel.id}"><div class="avatar">${rel.initials}</div><div><strong>${rel.name}</strong><div class="meta">${rel.relation} · ${dates(rel)}</div></div></div>`).join("") || "<p class='meta'>No further relatives attached.</p>";
+    body = family.map((rel) => `<div class="family-link" data-id="${rel.id}"><div class="avatar">${rel.initials}</div><div><strong>${rel.name}</strong><div class="meta">${relationOf(rel)} · ${dates(rel)}</div></div></div>`).join("") || "<p class='meta'>No further relatives attached.</p>";
   } else if (tab === "sources") {
     body = arts.map((a) => `<div class="source-link" data-artifact="${a.id}"><div><strong>${a.title}</strong><div class="meta">${a.citation}</div>${sourceLink(a)}</div></div>`).join("");
   } else {
@@ -390,7 +419,7 @@ function personDrawer(p, tab) {
       <div>
         <div class="avatar">${p.initials}</div>
         <h2>${p.name}</h2>
-        <div class="meta">${p.relation} · ${dates(p)}</div>
+        <div class="meta">${relationOf(p)} · ${dates(p)}</div>
       </div>
       <button class="icon-btn" id="closeDrawer">×</button>
     </header>
@@ -563,7 +592,7 @@ function openPlace(id) {
     <h2>${pl.name}</h2>
     <div class="meta">${pl.region} · ${pl.years}</div>
     <h3>People & events</h3>
-    ${events.map((e) => `<div class="event" data-id="${e.person.id}"><div class="avatar">${e.person.initials}</div><div><strong>${e.person.name}</strong><div class="meta">${e.person.relation}</div><div>${e.date} · ${e.title}</div><div class="meta">${pl.name}${e.source && F.sources[e.source] ? " · " + F.sources[e.source].title : ""}</div></div></div>`).join("")}`;
+    ${events.map((e) => `<div class="event" data-id="${e.person.id}"><div class="avatar">${e.person.initials}</div><div><strong>${e.person.name}</strong><div class="meta">${relationOf(e.person)}</div><div>${e.date} · ${e.title}</div><div class="meta">${pl.name}${e.source && F.sources[e.source] ? " · " + F.sources[e.source].title : ""}</div></div></div>`).join("")}`;
   $("closePlace").onclick = closePlace;
   drawer.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => openPerson(el.dataset.id));
 }
@@ -640,7 +669,7 @@ function search(q) {
   const panel = $("searchPanel");
   if (!q) { panel.classList.add("hidden"); return; }
   const hits = [
-    ...Object.values(people).filter((p) => (p.name + " " + (p.surname || "") + " " + (p.maiden || "")).toLowerCase().includes(q)).map((p) => ({ type: "person", id: p.id, label: p.name, sub: p.relation })),
+    ...Object.values(people).filter((p) => (p.name + " " + (p.surname || "") + " " + (p.maiden || "")).toLowerCase().includes(q)).map((p) => ({ type: "person", id: p.id, label: p.name, sub: relationOf(p) })),
     ...sourceList.filter((a) => (a.title + a.transcription + a.citation).toLowerCase().includes(q)).map((a) => ({ type: "artifact", id: a.id, label: a.title, sub: a.kind })),
     ...Object.values(F.places).filter((p) => p.name.toLowerCase().includes(q)).map((p) => ({ type: "place", id: p.id, label: p.name, sub: p.region }))
   ].slice(0, 8);
@@ -666,6 +695,8 @@ function toast(msg) {
 
 document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.tab));
 $("homeBtn").onclick = () => setTab("tree");
+$("rootSelect").value = state.homeId;
+$("rootSelect").onchange = (e) => { persistHomeId(e.target.value); closeDrawer(); renderTree(); };
 $("layoutSelect").onchange = (e) => { state.layout = e.target.value; renderTree(); };
 $("genSelect").onchange = (e) => { state.generations = Number(e.target.value); renderTree(); };
 $("zoomIn").onclick = () => { state.zoom = Math.min(1.8, state.zoom + 0.1); renderTree(); };
