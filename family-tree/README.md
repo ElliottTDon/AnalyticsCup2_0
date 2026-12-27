@@ -2,15 +2,17 @@
 
 Interactive ten-generation family-history view for Elliott Tong of Doncaster, Leeds and London, born 25 August 1998. Built from public records only. Other people named Elliott Tong, including Elliott Jake Tong of Munich (4 May 2005), are excluded.
 
-Open `index.html` in a browser, or serve the folder:
+Canonical repo and live host: https://github.com/ElliottTDon/family-tree
+
+**Live site:** https://elliotttdon.github.io/family-tree/
+
+This folder is a copy kept with the Analytics Cup workspace. Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8765 --directory family-tree
 ```
 
 Then visit http://localhost:8765
-
-Live on GitHub Pages: https://elliotttdon.github.io/AnalyticsCup2_0/family-tree/
 
 The fan and pedigree default to 10 generations. Empty outer wedges are merged so the chart is not a raw 512-slot grid. The pedigree packs occupied leaves instead of using `2^9` row height.
 
